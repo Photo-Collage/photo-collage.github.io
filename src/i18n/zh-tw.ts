@@ -1,0 +1,97 @@
+import type { Strings } from './en';
+
+const zhTw: Strings = {
+  meta: {
+    title: '線上照片拼貼：免費、免註冊',
+    description:
+      '免費線上照片拼貼工具。30 多種版面、網格、圖片拼接、文字和疊加照片。最高匯出 4K。免註冊，照片只留在你的裝置上。',
+  },
+  skip: '跳至編輯器',
+  language: '語言',
+
+  layout: '版面',
+  modeTemplates: '範本',
+  modeGrid: '網格',
+  modeStitch: '拼接',
+  rows: '列',
+  cols: '欄',
+  stitchHint: '照片依原始比例邊對邊接在一起。適合截圖和全景照。',
+  vertical: '直向',
+  horizontal: '橫向',
+  photosCount: '{n} 張照片',
+
+  style: '樣式',
+  ratio: '尺寸',
+  ratioAuto: '自動',
+  spacing: '間距',
+  border: '邊框',
+  corners: '圓角',
+  background: '背景',
+  transparent: '透明',
+  customColor: '自訂顏色',
+
+  export: '匯出',
+  format: '格式',
+  resolution: '解析度',
+  quality: '品質',
+  download: '下載',
+  copy: '複製',
+  share: '分享',
+  copied: '已複製',
+  downloaded: '已下載',
+  copyFailed: '瀏覽器封鎖了複製，請改用下載。',
+
+  dropTitle: '把照片拖到這裡',
+  dropText: '或用 Ctrl+V 貼上。照片只留在你的裝置上。',
+  dropTitleTouch: "從照片開始",
+  dropTextTouch: "從相簿中選擇。照片只留在你的裝置上。",
+  addPhotos: '新增照片',
+  photos: '照片',
+  shuffle: '隨機排列',
+  clear: '全部清除',
+  removePhoto: '移除照片',
+  trayHint: '把照片拖到格子裡，或先選格子再點照片。',
+  undo: '復原',
+  redo: '重做',
+
+  zoomIn: '放大',
+  zoomOut: '縮小',
+  rotate: '旋轉',
+  flip: '翻轉',
+  replace: '替換',
+  emptyCell: '從格子移除',
+  cellHint: '拖曳可在格子內移動。拖到另一格即可交換。',
+
+  dropping: '放開以新增照片',
+  loadError: '無法開啟 {name}。請試試 JPG、PNG、WebP 或 AVIF。',
+  emptyExport: '請先新增至少一張照片。',
+
+  howTitle: '使用方式',
+  steps: [
+    ['新增照片', '拖到畫布上，或從手機選取。用 Ctrl+V 貼上截圖也可以。'],
+    ['選擇版面', '照片會放進最符合形狀的格子。'],
+    ['調整成你的風格', '修改間距、圓角和背景。加上說明文字或在上面再疊一張照片，拖曳到滿意為止。'],
+    ['下載', 'JPG、PNG 或 WebP，最高 4320 px。'],
+  ],
+  featTitle: '快速又乾淨的拼貼',
+  features: [
+    ['從頭就重視隱私', '不會上傳任何東西。拼貼直接在瀏覽器中產生，不必建立帳號，也沒有浮水印。'],
+    ['拖曳調整格子大小', '抓住兩張照片之間的線，移動它。'],
+    ['社群平台精準尺寸', '1:1、4:5 和 9:16 會匯出為 1080 × 1080、1080 × 1350 和 1080 × 1920。貼文和限時動態不會被裁切。'],
+    ['拼接截圖', '把很長的對話或全景照拼成一張圖。'],
+    ['什麼都能復原', '弄亂了？Ctrl+Z 可以逐步退回每個變更，從版面到文字，Ctrl+Shift+Z 再全部找回來。'],
+    ['任何裝置都能用', '手機、平板或筆電，任何新版瀏覽器都可以。'],
+  ],
+  faqTitle: '常見問題',
+  faq: [
+    ['免費嗎？', '是的，完全免費。'],
+    ['我的照片會上傳到哪裡嗎？', '不會。拼貼在瀏覽器中產生，照片從頭到尾都留在你的裝置上。關掉分頁就消失了。'],
+    ['可以用幾張照片？', '範本最多 16 張，自訂網格最多 100 張。拼接沒有固定上限。'],
+    ['成品有多大？', '短邊 1080、2160 或 4320 px。限時動態用 9:16 搭配 1080，剛好是 Instagram 和 TikTok 要的 1080 × 1920。'],
+    ['可以開啟哪些格式？', '瀏覽器能顯示的都可以：JPG、PNG、WebP、AVIF、GIF。HEIC 可在 Safari 開啟。'],
+    ['可以做透明 PNG 嗎？', '可以。選擇透明背景，再匯出為 PNG。'],
+  ],
+  footer: '照片在你的裝置上處理，絕不上傳。',
+};
+
+export default zhTw;

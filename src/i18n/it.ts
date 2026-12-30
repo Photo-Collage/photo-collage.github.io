@@ -1,0 +1,97 @@
+import type { Strings } from './en';
+
+const it: Strings = {
+  meta: {
+    title: "Creare un collage di foto online: gratis, senza registrazione",
+    description:
+      'Crea collage di foto gratis online: oltre 30 layout, griglie, unione, testo e sovrapposizione. Esporta fino a 4K. Senza registrazione.',
+  },
+  skip: 'Vai all’editor',
+  language: 'Lingua',
+
+  layout: 'Layout',
+  modeTemplates: 'Modelli',
+  modeGrid: 'Griglia',
+  modeStitch: 'Unisci',
+  rows: 'Righe',
+  cols: 'Colonne',
+  stitchHint: 'Le foto vengono unite bordo a bordo nelle proporzioni originali. Ottimo per screenshot e panorami.',
+  vertical: 'Verticale',
+  horizontal: 'Orizzontale',
+  photosCount: '{n} foto',
+
+  style: 'Stile',
+  ratio: 'Formato',
+  ratioAuto: 'Auto',
+  spacing: 'Spaziatura',
+  border: 'Bordo',
+  corners: 'Angoli',
+  background: 'Sfondo',
+  transparent: 'Trasparente',
+  customColor: 'Colore personalizzato',
+
+  export: 'Esporta',
+  format: 'Tipo di file',
+  resolution: 'Risoluzione',
+  quality: 'Qualità',
+  download: 'Scarica',
+  copy: 'Copia',
+  share: 'Condividi',
+  copied: 'Copiato negli appunti',
+  downloaded: 'Scaricato',
+  copyFailed: 'Il browser ha bloccato la copia. Usa Scarica.',
+
+  dropTitle: 'Trascina qui le foto',
+  dropText: 'oppure incollale con Ctrl+V. Le foto restano sul tuo dispositivo.',
+  dropTitleTouch: "Inizia dalle tue foto",
+  dropTextTouch: "Scegline alcune dalla galleria. Restano sul tuo dispositivo.",
+  addPhotos: 'Aggiungi foto',
+  photos: 'Foto',
+  shuffle: 'Mescola',
+  clear: 'Rimuovi tutte',
+  removePhoto: 'Rimuovi foto',
+  trayHint: 'Trascina una foto in una cella, oppure seleziona una cella e tocca una foto.',
+  undo: 'Annulla',
+  redo: 'Ripeti',
+
+  zoomIn: 'Ingrandisci',
+  zoomOut: 'Riduci',
+  rotate: 'Ruota',
+  flip: 'Rifletti',
+  replace: 'Sostituisci',
+  emptyCell: 'Togli dalla cella',
+  cellHint: 'Trascina per spostare la foto nella cella. Rilasciala su un’altra cella per scambiarle.',
+
+  dropping: 'Rilascia per aggiungere le foto',
+  loadError: 'Impossibile aprire {name}. Prova con JPG, PNG, WebP o AVIF.',
+  emptyExport: 'Aggiungi prima almeno una foto.',
+
+  howTitle: 'Come funziona',
+  steps: [
+    ["Aggiungi le foto", "Trascinale sulla tela o sceglile dal telefono. Puoi anche incollare uno screenshot con Ctrl+V."],
+    ["Scegli un layout", "Le foto finiscono nelle celle adatte alla loro forma."],
+    ["Personalizza", "Regola spaziatura, angoli e sfondo. Aggiungi una didascalia o metti una seconda foto sopra, poi sposta tutto finché non ti piace."],
+    ["Scarica", "JPG, PNG o WebP, fino a 4320 px."],
+  ],
+  featTitle: 'Per collage veloci e puliti',
+  features: [
+    ["Privato per natura", "Non si carica niente. Il collage viene disegnato nel browser, quindi niente account da creare e niente filigrana da togliere."],
+    ["Celle regolabili trascinando", "Afferra la linea tra due foto e spostala."],
+    ["Misure esatte per i social", "1:1, 4:5 e 9:16 si esportano a 1080 × 1080, 1080 × 1350 e 1080 × 1920. Post e storie entrano senza tagli."],
+    ["Unisci gli screenshot", "Una chat lunga o un panorama in un’unica immagine."],
+    ["Annulla tutto", "Qualcosa è andato storto? Ctrl+Z annulla ogni modifica, dal layout alla didascalia, e Ctrl+Shift+Z riporta tutto indietro."],
+    ["Su ogni dispositivo", "Telefono, tablet o portatile, in qualsiasi browser moderno."],
+  ],
+  faqTitle: 'Domande',
+  faq: [
+    ["È gratis?", "Sì, del tutto."],
+    ["Le mie foto vengono caricate da qualche parte?", "No. Il collage viene disegnato nel browser e le foto restano sul tuo dispositivo per tutto il tempo. Chiudi la scheda e spariscono."],
+    ["Quante foto posso usare?", "Fino a 16 in un modello e fino a 100 in una griglia personalizzata. L’unione non ha limiti fissi."],
+    ["Quanto è grande il risultato?", "1080, 2160 o 4320 px sul lato corto. Per le storie, 9:16 a 1080 dà esattamente 1080 × 1920, la misura che Instagram e TikTok si aspettano."],
+    ["Quali formati posso aprire?", "Tutto ciò che il browser mostra: JPG, PNG, WebP, AVIF, GIF. HEIC si apre in Safari."],
+    ["Posso creare un PNG trasparente?", "Sì. Scegli lo sfondo trasparente ed esporta in PNG."],
+  ],
+  footer: 'Le foto vengono elaborate sul tuo dispositivo e mai caricate.',
+};
+
+export default it;

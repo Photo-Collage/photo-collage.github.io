@@ -1,0 +1,18 @@
+---
+import Icon from './Icon.astro';
+import { LANGS, langPath, type Lang } from '../i18n';
+interface Props {
+  lang: Lang;
+  href?: string;
+  cta?: string;
+}
+const { lang } = Astro.props;
+const t = LANGS[lang].strings;
+const href = Astro.props.href ?? langPath(lang) + 'studio/';
+---
+
+<section class="closing">
+  <h2>{t.closingTitle}</h2>
+  <p>{t.closingText}</p>
+  <a class="btn btn-primary btn-large" href={href}>{Astro.props.cta ?? t.heroCta}<Icon name="arrow" size={18} /></a>
+</section>

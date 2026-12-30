@@ -1,0 +1,417 @@
+---
+import Icon from './Icon.astro';
+import { TEMPLATES, RATIOS, compute, type Node } from '../scripts/layout';
+import { BRAND, clientStrings, fmt, type Strings } from '../i18n';
+import { TEXT_FONTS } from '../tools';
+import fs from 'node:fs';
+import path from 'node:path';
+import scrapData from '../data/scrap.json';
+import '@fontsource/playfair-display/700.css';
+import '@fontsource/caveat/700.css';
+
+interface Props {
+  t: Strings;
+}
+const { t } = Astro.props;
+
+
+const BACKGROUNDS = ['#ffffff', '#f2efe9', '#1f2124', '#000000', '#e8d9c8', '#c9d6df', '#d8e2cf', '#f3d6d0'];
+
+// Group templates by photo count, render thumbnails as static SVG.
+const groups = new Map<number, { id: string; cells: { x: number; y: number; w: number; h: number }[] }[]>();
+for (const tpl of TEMPLATES) {
+  const { cells } = compute(tpl.tree() as Node, { x: 1, y: 1, w: 38, h: 38 }, 2.5);
+  if (!groups.has(tpl.n)) groups.set(tpl.n, []);
+  groups.get(tpl.n)!.push({ id: tpl.id, cells });
+}
+const strings = JSON.stringify(clientStrings(t));
+// Shorter words for the six-button phone bar where the panel word is too long for 60px.
+const SHORT: Record<string, string> = {
+  'Mise en page': 'Grille',
+  'Çıkartmalar': 'Çıkartma',
+  'Fotoğraflar': 'Fotoğraf',
+  'Оформление': 'Стиль',
+  'Оформлення': 'Стиль',
+  'Klistermärken': 'Dekaler',
+  'Aranjament': 'Grilă',
+  'Αυτοκόλλητα': 'Στίκερ',
+  'Φωτογραφίες': 'Φωτό',
+  'Reka bentuk': 'Rekaan',
+};
+const bar = (w: string) => SHORT[w] ?? w;
+
+// Sticker packs are listed at build time from public/assets/stickers/<pack>/*.webp
+const BASE = import.meta.env.BASE_URL.replace(/\/$/, '');
+const PACK_ORDER = ['love', 'birthday', 'summer', 'flowers', 'pets', 'holidays', 'doodles', 'scrapbook', 'lettering'] as const;
+const PACK_LABEL: Record<string, string> = {
+  love: t.packLove, birthday: t.packBirthday, summer: t.packSummer, flowers: t.packFlowers, pets: t.packPets,
+  holidays: t.packHolidays, doodles: t.packDoodles, scrapbook: t.packScrapbook, lettering: t.packLettering,
+};
+const stickerRoot = path.join(process.cwd(), 'public', 'assets', 'stickers');
+const packs = PACK_ORDER.filter((p) => fs.existsSync(path.join(stickerRoot, p)))
+  .map((p) => ({
+    id: p,
+    label: PACK_LABEL[p] ?? p,
+    files: fs.readdirSync(path.join(stickerRoot, p)).filter((f) => f.endsWith('.webp')).sort()
+      .map((f) => `${BASE}/assets/stickers/${p}/${f}`),
+  }))
+  .filter((p) => p.files.length);
+// Design assets, listed at build time.
+const ASSET_DIR = path.join(process.cwd(), 'public', 'assets');
+const list = (dir: string, re: RegExp) =>
+  fs.existsSync(path.join(ASSET_DIR, dir)) ? fs.readdirSync(path.join(ASSET_DIR, dir)).filter((f) => re.test(f)).sort() : [];
+const scrapSlugs = Object.keys(scrapData).filter((s) => fs.existsSync(path.join(ASSET_DIR, 'templates', s)));
+const frames = list('frames', /-square\.webp$/).map((f) => f.replace('-square.webp', ''));
+const patterns = list('backgrounds/patterns', /\.webp$/).map((f) => f.replace('.webp', ''));
+const textures = list('backgrounds/textures', /-square\.webp$/).map((f) => f.replace('-square.webp', ''));
+const pretty = (s: string) => s.replace(/^\d+-/, '').replace(/-/g, ' ');
+
+const EMOJI = [...new Intl.Segmenter('en', { granularity: 'grapheme' }).segment(
+  '😀😂🥹😍🥰😘😎🤩🥳😇🤗🤭😜🤪😋😴🥺😭😱🤯🫶❤️🧡💛💚💙💜🖤🤍💖💕💘💝💯✨⭐🌟💫🔥🌈☀️🌙☁️❄️🌊🌸🌷🌹🌻🌼🍀🌴🌵🍁🍂🍓🍒🍉🍋🍑🍍🥑🍕🍔🍟🍩🍪🎂🧁🍰🍦🍭☕🍾🥂🍹🎉🎊🎈🎁🎀🎄🎃👻🐣💐🏖️🏝️⛰️🏕️✈️🚗🚲⛵🗺️📸🎵🎶🎧🎮⚽🏀🎾🏆🥇👑💎💍👀👋👍👏🙌🙏💪✌️🤞🤘👌🐶🐱🐰🦊🐻🐼🐨🦁🐯🐸🐵🐧🐦🦄🦋🐝🐞🐢🐬🐳🐾💤💬💭❗❓✅❌💡📍🏠🌍🎓💌📅⏰',
+)].map((g) => g.segment);
+
+---
+
+<section class="app" id="editor" data-strings={strings} aria-label={BRAND}>
+  <!-- Layout -->
+  <aside class="panel panel-layout" aria-label={t.layout}>
+    <h2 class="panel-title">{t.layout}</h2>
+    <div class="seg" role="radiogroup" aria-label={t.layout}>
+      <button type="button" role="radio" aria-checked="true" data-mode="templates">{t.modeTemplates}</button>
+      <button type="button" role="radio" aria-checked="false" data-mode="grid">{t.modeGrid}</button>
+      <button type="button" role="radio" aria-checked="false" data-mode="stitch">{t.modeStitch}</button>
+    </div>
+
+    <div class="pane" data-pane="templates">
+      {
+        [...groups.entries()].map(([n, list]) => (
+          <div class="tgroup" data-count={n}>
+            <span class="tcount" title={fmt(t.photosCount, { n })}>{n}</span>
+            <div class="tgrid">
+              {list.map((tpl) => (
+                <button type="button" class="tpl" data-tpl={tpl.id} aria-label={`${fmt(t.photosCount, { n })}, ${tpl.id}`}>
+                  <svg viewBox="0 0 40 40" aria-hidden="true">
+                    {tpl.cells.map((c) => (
+                      <rect x={c.x} y={c.y} width={c.w} height={c.h} rx="1.5" />
+                    ))}
+                  </svg>
+                </button>
+              ))}
+            </div>
+          </div>
+        ))
+      }
+    </div>
+
+    <div class="pane" data-pane="grid" hidden>
+      <div class="stepper">
+        <span>{t.rows}</span>
+        <button type="button" data-step="rows" data-d="-1" aria-label={`${t.rows} −1`}><Icon name="minus" size={16} /></button>
+        <output id="rows-out">2</output>
+        <button type="button" data-step="rows" data-d="1" aria-label={`${t.rows} +1`}><Icon name="plus" size={16} /></button>
+      </div>
+      <div class="stepper">
+        <span>{t.cols}</span>
+        <button type="button" data-step="cols" data-d="-1" aria-label={`${t.cols} −1`}><Icon name="minus" size={16} /></button>
+        <output id="cols-out">2</output>
+        <button type="button" data-step="cols" data-d="1" aria-label={`${t.cols} +1`}><Icon name="plus" size={16} /></button>
+      </div>
+    </div>
+
+    <div class="pane" data-pane="stitch" hidden>
+      <p class="hint">{t.stitchHint}</p>
+      <div class="seg" role="radiogroup">
+        <button type="button" role="radio" aria-checked="true" data-stitch="col">{t.vertical}</button>
+        <button type="button" role="radio" aria-checked="false" data-stitch="row">{t.horizontal}</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Stage -->
+  <div class="stage">
+    <div class="stage-bar">
+      <div class="history">
+        <button type="button" class="icon-btn" id="undo" title={`${t.undo} (Ctrl+Z)`} aria-label={t.undo} disabled><Icon name="undo" /></button>
+        <button type="button" class="icon-btn" id="redo" title={`${t.redo} (Ctrl+Shift+Z)`} aria-label={t.redo} disabled><Icon name="redo" /></button>
+      </div>
+      <div class="cell-tools" id="cell-tools" hidden>
+        <button type="button" class="icon-btn" data-cell="zoom-out" title={t.zoomOut} aria-label={t.zoomOut}><Icon name="minus" /></button>
+        <button type="button" class="icon-btn" data-cell="zoom-in" title={t.zoomIn} aria-label={t.zoomIn}><Icon name="plus" /></button>
+        <button type="button" class="icon-btn" data-cell="rotate" title={t.rotate} aria-label={t.rotate}><Icon name="rotate" /></button>
+        <button type="button" class="icon-btn" data-cell="flip" title={t.flip} aria-label={t.flip}><Icon name="flip" /></button>
+        <button type="button" class="icon-btn" data-cell="replace" title={t.replace} aria-label={t.replace}><Icon name="replace" /></button>
+        <button type="button" class="icon-btn" data-cell="clear" title={t.emptyCell} aria-label={t.emptyCell}><Icon name="close" /></button>
+      </div>
+      <div class="cell-tools text-tools" id="text-tools" hidden>
+        <select id="text-font" aria-label={t.font} title={t.font}>
+          {TEXT_FONTS.map((f) => <option value={f.id}>{f.label}</option>)}
+        </select>
+        <button type="button" class="icon-btn" data-text="smaller" title={t.smaller} aria-label={t.smaller}><span class="a-size a-small">A</span></button>
+        <button type="button" class="icon-btn" data-text="larger" title={t.larger} aria-label={t.larger}><span class="a-size">A</span></button>
+        <label class="swatch text-swatch" title={t.textColor}><input type="color" id="text-color" value="#ffffff" aria-label={t.textColor} /></label>
+        <button type="button" class="icon-btn" data-text-style="plain" title={t.stylePlain} aria-label={t.stylePlain}><span class="ts ts-plain">A</span></button>
+        <button type="button" class="icon-btn" data-text-style="shadow" title={t.styleShadow} aria-label={t.styleShadow}><span class="ts ts-shadow">A</span></button>
+        <button type="button" class="icon-btn" data-text-style="box" title={t.styleBox} aria-label={t.styleBox}><span class="ts ts-box">A</span></button>
+        <button type="button" class="icon-btn" data-text="align" title={t.align} aria-label={t.align}><Icon name="align" /></button>
+        <button type="button" class="icon-btn" data-text="edit" title={t.editText} aria-label={t.editText}><Icon name="edit" /></button>
+        <button type="button" class="icon-btn" data-text="delete" title={t.deleteText} aria-label={t.deleteText}><Icon name="trash" /></button>
+      </div>
+      <div class="cell-tools ov-tools" id="ov-tools" hidden>
+        <label class="mini-range" title={t.opacity}>
+          <Icon name="opacity" size={18} />
+          <input type="range" id="ov-opacity" min="10" max="100" step="1" value="100" aria-label={t.opacity} />
+        </label>
+        <button type="button" class="icon-btn ov-sticker-only" data-ov="flip" title={t.flipSticker} aria-label={t.flipSticker} hidden><Icon name="flip" /></button>
+        <button type="button" class="icon-btn ov-photo-only" data-ov-shape="rect" title={t.shapeRect} aria-label={t.shapeRect}><Icon name="shapeRect" /></button>
+        <button type="button" class="icon-btn ov-photo-only" data-ov-shape="round" title={t.shapeRound} aria-label={t.shapeRound}><Icon name="shapeRound" /></button>
+        <button type="button" class="icon-btn ov-photo-only" data-ov-shape="circle" title={t.shapeCircle} aria-label={t.shapeCircle}><Icon name="shapeCircle" /></button>
+        <button type="button" class="icon-btn ov-photo-only" data-ov="border" title={t.ovBorder} aria-label={t.ovBorder}><Icon name="frame" /></button>
+        <button type="button" class="icon-btn ov-photo-only" data-ov="shadow" title={t.ovShadow} aria-label={t.ovShadow}><Icon name="shadow" /></button>
+        <button type="button" class="icon-btn ov-photo-only" data-ov="crop" title={t.ovCrop} aria-label={t.ovCrop}><Icon name="crop" /></button>
+        <button type="button" class="icon-btn" data-ov="up" title={t.bringForward} aria-label={t.bringForward}><Icon name="up" /></button>
+        <button type="button" class="icon-btn" data-ov="down" title={t.sendBackward} aria-label={t.sendBackward}><Icon name="down" /></button>
+        <button type="button" class="icon-btn" data-ov="delete" title={t.deleteOverlay} aria-label={t.deleteOverlay}><Icon name="trash" /></button>
+      </div>
+      <span class="dims" id="dims"></span>
+      <button type="button" class="btn btn-small btn-text" id="add-design" aria-expanded="false" aria-controls="design-sheet"><Icon name="palette" size={18} /><span>{bar(t.design)}</span></button>
+      <button type="button" class="btn btn-small btn-text" id="add-sticker" aria-expanded="false" aria-controls="sticker-sheet"><Icon name="sticker" size={18} /><span>{bar(t.stickers)}</span></button>
+      <button type="button" class="btn btn-small btn-text" id="add-overlay" title={t.addOverlay}><Icon name="layers" size={18} /><span>{t.addOverlay}</span></button>
+      <button type="button" class="btn btn-small btn-text" id="add-text"><Icon name="text" size={18} /><span>{t.addText}</span></button>
+      <button type="button" class="btn btn-primary btn-download" id="download"><Icon name="download" size={18} /><span>{t.download}</span></button>
+    </div>
+
+    <div class="canvas-wrap" id="wrap">
+      <canvas id="canvas" tabindex="0" aria-label={t.cellHint}></canvas>
+      <div class="empty" id="empty">
+        <p class="empty-title"><span class="for-mouse">{t.dropTitle}</span><span class="for-touch">{t.dropTitleTouch}</span></p>
+        <p class="empty-text"><span class="for-mouse">{t.dropText}</span><span class="for-touch">{t.dropTextTouch}</span></p>
+        <button type="button" class="btn btn-primary" data-add>
+          <Icon name="plus" size={18} />
+          {t.addPhotos}
+        </button>
+      </div>
+      <div class="dropzone" id="dropzone" hidden><span>{t.dropping}</span></div>
+      <textarea id="text-edit" class="text-edit" rows="1" spellcheck="false" aria-label={t.editText} hidden></textarea>
+    </div>
+
+    <div class="sheet design-sheet" id="design-sheet" hidden>
+      <div class="sheet-head">
+        <div class="sheet-tabs text-tabs" role="tablist" aria-label={t.design}>
+          <button type="button" role="tab" class="sheet-tab" data-sheet-tab="themes" aria-selected="true">{t.themes}</button>
+          <button type="button" role="tab" class="sheet-tab" data-sheet-tab="frames" aria-selected="false">{t.frames}</button>
+          <button type="button" role="tab" class="sheet-tab" data-sheet-tab="backgrounds" aria-selected="false">{t.background}</button>
+        </div>
+        <button type="button" class="icon-btn" data-sheet-close title={t.close} aria-label={t.close}><Icon name="close" /></button>
+      </div>
+      <div class="sheet-body">
+        <div class="design-grid themes-grid" role="tabpanel" data-sheet-pane="themes" aria-label={t.themes}>
+          {scrapSlugs.map((s) => (
+            <button type="button" data-scrap={s} aria-pressed="false" aria-label={pretty(s)}>
+              <img src={`${BASE}/assets/thumbs/templates/${s}.webp`} alt="" loading="lazy" decoding="async" width="240" height="240" />
+            </button>
+          ))}
+        </div>
+        <div class="design-grid frames-grid" role="tabpanel" data-sheet-pane="frames" aria-label={t.frames} hidden>
+          <button type="button" class="none-tile" data-frame="" aria-pressed="true"><Icon name="close" /><span>{t.noFrame}</span></button>
+          {frames.map((f) => (
+            <button type="button" data-frame={f} aria-pressed="false" aria-label={pretty(f)}>
+              <img src={`${BASE}/assets/thumbs/frames/${f}.webp`} alt="" loading="lazy" decoding="async" width="200" height="200" />
+            </button>
+          ))}
+        </div>
+        <div class="design-grid bg-grid" role="tabpanel" data-sheet-pane="backgrounds" aria-label={t.background} hidden>
+          {patterns.map((f) => (
+            <button type="button" data-bgimg={`pat:${f}`} aria-pressed="false" aria-label={pretty(f)}>
+              <img src={`${BASE}/assets/thumbs/patterns/${f}.webp`} alt="" loading="lazy" decoding="async" width="160" height="160" />
+            </button>
+          ))}
+          {textures.map((f) => (
+            <button type="button" data-bgimg={`tex:${f}`} aria-pressed="false" aria-label={pretty(f)}>
+              <img src={`${BASE}/assets/thumbs/textures/${f}.webp`} alt="" loading="lazy" decoding="async" width="160" height="160" />
+            </button>
+          ))}
+        </div>
+      </div>
+    </div>
+
+    <div class="sheet sticker-sheet" id="sticker-sheet" hidden>
+      <div class="sheet-head">
+        <div class="sheet-tabs" role="tablist" aria-label={t.stickers}>
+          <button type="button" role="tab" class="sheet-tab" data-sheet-tab="emoji" aria-selected="true" title={t.emoji} aria-label={t.emoji}><span class="tab-emoji" aria-hidden="true">{EMOJI[0]}</span></button>
+          {packs.map((p) => (
+            <button type="button" role="tab" class="sheet-tab" data-sheet-tab={p.id} aria-selected="false" title={p.label} aria-label={p.label}>
+              <img src={p.files[0]} alt="" width="32" height="32" loading="lazy" decoding="async" />
+            </button>
+          ))}
+        </div>
+        <button type="button" class="icon-btn" data-sheet-close title={t.close} aria-label={t.close}><Icon name="close" /></button>
+      </div>
+      <div class="sheet-body">
+        <div class="sticker-grid emoji-grid" role="tabpanel" data-sheet-pane="emoji" aria-label={t.emoji}>
+          {EMOJI.map((e) => <button type="button" data-emoji={e}>{e}</button>)}
+        </div>
+        {packs.map((p) => (
+          <div class="sticker-grid" role="tabpanel" data-sheet-pane={p.id} aria-label={p.label} hidden>
+            {p.files.map((f) => (
+              <button type="button" data-sticker={f} aria-label={f.split('/').pop()!.replace(/^\d+-|\.webp$/g, '').replace(/-/g, ' ')}>
+                <img src={f} alt="" loading="lazy" decoding="async" />
+              </button>
+            ))}
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <div class="tray" id="tray">
+      <div class="tray-head">
+        <h2 class="panel-title">{t.photos} <span id="photo-count" class="muted"></span></h2>
+        <div class="tray-actions">
+          <button type="button" class="icon-btn" id="shuffle" title={t.shuffle} aria-label={t.shuffle} disabled><Icon name="shuffle" /></button>
+          <button type="button" class="icon-btn" id="clear-all" title={t.clear} aria-label={t.clear} disabled><Icon name="trash" /></button>
+          <button type="button" class="btn btn-small" data-add><Icon name="plus" size={16} />{t.addPhotos}</button>
+        </div>
+      </div>
+      <ul class="tray-list" id="tray-list"></ul>
+      <p class="hint tray-hint" id="tray-hint" hidden>{t.trayHint}</p>
+    </div>
+  </div>
+
+  <!-- Style + export -->
+  <aside class="panel panel-style" aria-label={t.style}>
+    <h2 class="panel-title">{t.style}</h2>
+
+    <fieldset class="field">
+      <legend>{t.ratio}</legend>
+      <div class="chips" id="ratios">
+        {RATIOS.map((r, i) => (
+          <button type="button" class="chip" data-ratio={r.id} aria-pressed={i === 0 ? 'true' : 'false'}>
+            <i style={`aspect-ratio:${r.w}/${r.h}`} aria-hidden="true"></i>
+            {r.id}
+          </button>
+        ))}
+        <button type="button" class="chip" data-ratio="auto" aria-pressed="false" hidden>{t.ratioAuto}</button>
+      </div>
+    </fieldset>
+
+    <label class="slider">
+      <span>{t.spacing}</span>
+      <input type="range" id="gap" min="0" max="60" step="1" value="12" />
+      <output for="gap">12</output>
+    </label>
+    <label class="slider">
+      <span>{t.border}</span>
+      <input type="range" id="pad" min="0" max="120" step="1" value="12" />
+      <output for="pad">12</output>
+    </label>
+    <label class="slider">
+      <span>{t.corners}</span>
+      <input type="range" id="radius" min="0" max="100" step="1" value="0" />
+      <output for="radius">0</output>
+    </label>
+
+    <fieldset class="field">
+      <legend>{t.background}</legend>
+      <div class="swatches" id="swatches">
+        {BACKGROUNDS.map((c, i) => (
+          <button type="button" class="swatch" data-bg={c} style={`--c:${c}`} aria-label={c} aria-pressed={i === 0 ? 'true' : 'false'}></button>
+        ))}
+        <button type="button" class="swatch swatch-clear" data-bg="transparent" aria-label={t.transparent} title={t.transparent} aria-pressed="false"></button>
+        <label class="swatch swatch-custom" title={t.customColor}>
+          <input type="color" id="bg-custom" value="#7a8fa6" aria-label={t.customColor} />
+        </label>
+      </div>
+    </fieldset>
+
+    <h2 class="panel-title panel-title-gap">{t.export}</h2>
+
+    <fieldset class="field">
+      <legend>{t.format}</legend>
+      <div class="seg seg-small" id="formats">
+        <button type="button" aria-pressed="true" data-format="jpeg">JPG</button>
+        <button type="button" aria-pressed="false" data-format="png">PNG</button>
+        <button type="button" aria-pressed="false" data-format="webp">WebP</button>
+      </div>
+    </fieldset>
+
+    <fieldset class="field">
+      <legend>{t.resolution}</legend>
+      <div class="seg seg-small" id="sizes">
+        <button type="button" aria-pressed="true" data-size="1080">1080</button>
+        <button type="button" aria-pressed="false" data-size="2160">2160</button>
+        <button type="button" aria-pressed="false" data-size="4320">4320</button>
+      </div>
+    </fieldset>
+
+    <label class="slider" id="quality-row">
+      <span>{t.quality}</span>
+      <input type="range" id="quality" min="60" max="100" step="1" value="92" />
+      <output for="quality">92</output>
+    </label>
+
+    <div class="export-actions">
+      <button type="button" class="btn" id="copy"><Icon name="copy" size={18} />{t.copy}</button>
+      <button type="button" class="btn" id="share" hidden><Icon name="share" size={18} />{t.share}</button>
+    </div>
+    <p class="dims dims-export" id="export-dims"></p>
+  </aside>
+
+  <nav class="mobile-bar" aria-label={t.studioTitle}>
+    <button type="button" data-mobile="layout" aria-pressed="false"><Icon name="layout" /><span>{bar(t.layout)}</span></button>
+    <button type="button" data-mobile="style" aria-pressed="false"><Icon name="sliders" /><span>{bar(t.style)}</span></button>
+    <button type="button" data-mobile="design" aria-pressed="false"><Icon name="palette" /><span>{bar(t.design)}</span></button>
+    <button type="button" data-mobile="stickers" aria-pressed="false"><Icon name="sticker" /><span>{bar(t.stickers)}</span></button>
+    <button type="button" data-mobile="text"><Icon name="text" /><span>{bar(t.textTab)}</span></button>
+    <button type="button" data-mobile="photos"><Icon name="image" /><span>{bar(t.photosTab)}</span></button>
+  </nav>
+  <script is:inline>
+    // Long words (Оформление, Αυτοκόλλητα) do not fit a sixth of a phone screen.
+    // Shrink all bar labels together, down to 9.5px, so the bar stays even.
+    (() => {
+      const bar = document.querySelector('.mobile-bar');
+      if (!bar) return;
+      const fit = () => {
+        const spans = [...bar.querySelectorAll('span')];
+        let size = 11.5;
+        bar.style.fontSize = '';
+        spans.forEach((s) => (s.style.fontSize = ''));
+        if (!bar.offsetParent) return;
+        while (size > 9.5 && spans.some((s) => s.scrollWidth > s.clientWidth + 0.5)) {
+          size -= 0.5;
+          spans.forEach((s) => (s.style.fontSize = size + 'px'));
+        }
+      };
+      fit();
+      addEventListener('resize', fit);
+      document.fonts && document.fonts.ready.then(fit);
+    })();
+  </script>
+
+  <input type="file" id="file" accept="image/*" multiple hidden />
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</section>
+
+<script is:inline>
+  // If the editor fails to start, say why on the page instead of leaving dead buttons.
+  (() => {
+    const errs = [];
+    const add = (m) => errs.push(String(m).slice(0, 300));
+    addEventListener('error', (e) => add(e.message || (e.target && (e.target.src || e.target.href)) || 'load error'), true);
+    addEventListener('unhandledrejection', (e) => add(e.reason && (e.reason.stack || e.reason.message) || e.reason));
+    setTimeout(() => {
+      const ed = document.getElementById('editor');
+      if (!ed || ed.dataset.ready) return;
+      const box = document.createElement('div');
+      box.setAttribute('role', 'alert');
+      box.style.cssText = 'position:fixed;inset:auto 16px 16px;z-index:999;padding:14px 16px;border-radius:12px;background:#fff1f0;color:#7a1712;font:13px/1.45 ui-monospace,Consolas,monospace;white-space:pre-wrap;box-shadow:0 8px 30px rgb(0 0 0/.2);max-height:40vh;overflow:auto';
+      box.textContent = 'Editor did not start.\n' + (errs.length ? errs.join('\n') : 'No error was reported. The editor script did not load.');
+      document.body.append(box);
+    }, 4000);
+  })();
+</script>
+
+<script>
+  import { initEditor } from '../scripts/editor';
+  const el = document.getElementById('editor')!;
+  initEditor(el);
+  el.dataset.ready = '1';
+</script>

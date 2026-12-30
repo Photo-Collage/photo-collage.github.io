@@ -1,0 +1,109 @@
+---
+import Base from './Base.astro';
+import Art from './Art.astro';
+import Icon from './Icon.astro';
+import ToolGrid from './ToolGrid.astro';
+import Steps from './Steps.astro';
+import Faq from './Faq.astro';
+import Closing from './Closing.astro';
+import { BRAND, LANGS, guideFor, langPath, type Lang } from '../i18n';
+import { TOOLS, type ToolSlug } from '../tools';
+
+interface Props {
+  lang: Lang;
+  slug: ToolSlug;
+}
+const { lang, slug } = Astro.props;
+const info = LANGS[lang];
+const t = info.strings;
+const copy = t.tools[slug];
+const tool = TOOLS.find((x) => x.slug === slug)!;
+const home = langPath(lang);
+const href = `${home}studio/?preset=${slug}`;
+const site = Astro.site ?? new URL('https://photo-collage.github.io');
+const guide = guideFor(lang, slug);
+// With a guide: the tool's own questions first, then the general ones about price and formats.
+const faq: [string, string][] = guide ? [...guide.faq, t.faq[0], t.faq[4]] : t.faq;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebApplication',
+      name: copy.h1,
+      url: new URL(`${home}${slug}/`, site).href,
+      image: new URL('/icon-512.png', site).href,
+      applicationCategory: 'MultimediaApplication',
+      operatingSystem: 'Any',
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+      inLanguage: info.hreflang,
+      isPartOf: { '@type': 'WebSite', name: BRAND, url: new URL(home, site).href },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: BRAND, item: new URL(home, site).href },
+        { '@type': 'ListItem', position: 2, name: copy.name, item: new URL(`${home}${slug}/`, site).href },
+      ],
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+    },
+  ],
+};
+---
+
+<Base lang={lang} path={`${slug}/`} title={`${copy.h1} | ${BRAND}`} description={copy.desc} jsonLd={jsonLd}>
+  <main id="main">
+    <section class="hero hero-tool">
+      <div class="hero-copy">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href={home}>{BRAND}</a><span aria-hidden="true">/</span><span>{copy.name}</span></nav>
+        <h1>{copy.h1}</h1>
+        <p class="lead">{copy.lead}</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary btn-large" href={href}>{t.startTool}<Icon name="arrow" size={18} /></a>
+        </div>
+        <p class="hint">{t.heroNote}</p>
+      </div>
+      <a class="hero-art" href={href} tabindex="-1" aria-hidden="true">
+        <Art id="hero" preset={tool.preset} caption={'text' in tool.preset ? t.sampleCaption : undefined} width={480} photos />
+      </a>
+    </section>
+
+    <div class="sections">
+      <section id="how" aria-labelledby="how-h">
+        <h2 id="how-h">{guide ? guide.howTitle : t.howTitle}</h2>
+        <Steps lang={lang} steps={guide?.steps} />
+      </section>
+
+      {
+        guide && (
+          <section aria-labelledby="tips-h">
+            <h2 id="tips-h">{guide.tipsTitle}</h2>
+            <div class="features tips">
+              {guide.tips.map(([title, text]) => (
+                <div>
+                  <h3>{title}</h3>
+                  <p>{text}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+        )
+      }
+
+      <section aria-labelledby="tools-h">
+        <h2 id="tools-h">{t.otherTools}</h2>
+        <ToolGrid lang={lang} exclude={slug} />
+      </section>
+
+      <section id="faq" aria-labelledby="faq-h" class="faq">
+        <h2 id="faq-h">{t.faqTitle}</h2>
+        <Faq lang={lang} items={faq} />
+      </section>
+    </div>
+
+    <Closing lang={lang} href={href} cta={t.startTool} />
+  </main>
+</Base>

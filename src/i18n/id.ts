@@ -1,0 +1,97 @@
+import type { Strings } from './en';
+
+const id: Strings = {
+  meta: {
+    title: "Buat kolase foto online: gratis, tanpa daftar",
+    description:
+      'Buat kolase foto gratis online: 30+ tata letak, grid, sambung foto, teks, dan tumpuk foto. Ekspor hingga 4K. Tanpa daftar dan unggah.',
+  },
+  skip: 'Langsung ke editor',
+  language: 'Bahasa',
+
+  layout: 'Tata letak',
+  modeTemplates: 'Template',
+  modeGrid: 'Grid',
+  modeStitch: 'Sambung',
+  rows: 'Baris',
+  cols: 'Kolom',
+  stitchHint: 'Foto disambung tepi ke tepi dengan proporsi aslinya. Cocok untuk tangkapan layar dan panorama.',
+  vertical: 'Vertikal',
+  horizontal: 'Horizontal',
+  photosCount: '{n} foto',
+
+  style: 'Gaya',
+  ratio: 'Ukuran',
+  ratioAuto: 'Otomatis',
+  spacing: 'Jarak',
+  border: 'Bingkai',
+  corners: 'Sudut',
+  background: 'Latar',
+  transparent: 'Transparan',
+  customColor: 'Warna kustom',
+
+  export: 'Ekspor',
+  format: 'Jenis file',
+  resolution: 'Resolusi',
+  quality: 'Kualitas',
+  download: 'Unduh',
+  copy: 'Salin',
+  share: 'Bagikan',
+  copied: 'Disalin ke papan klip',
+  downloaded: 'Terunduh',
+  copyFailed: 'Browser memblokir penyalinan. Gunakan Unduh.',
+
+  dropTitle: 'Letakkan foto di sini',
+  dropText: 'atau tempel dengan Ctrl+V. Foto tetap di perangkatmu.',
+  dropTitleTouch: "Mulai dari fotomu",
+  dropTextTouch: "Pilih dari galeri. Foto tetap di perangkatmu.",
+  addPhotos: 'Tambah foto',
+  photos: 'Foto',
+  shuffle: 'Acak',
+  clear: 'Hapus semua',
+  removePhoto: 'Hapus foto',
+  trayHint: 'Seret foto ke sebuah sel, atau pilih sel lalu ketuk foto.',
+  undo: 'Urungkan',
+  redo: 'Ulangi',
+
+  zoomIn: 'Perbesar',
+  zoomOut: 'Perkecil',
+  rotate: 'Putar',
+  flip: 'Balik',
+  replace: 'Ganti',
+  emptyCell: 'Keluarkan dari sel',
+  cellHint: 'Seret untuk menggeser foto di dalam sel. Lepas di sel lain untuk menukar.',
+
+  dropping: 'Lepas untuk menambah foto',
+  loadError: 'Tidak bisa membuka {name}. Coba JPG, PNG, WebP, atau AVIF.',
+  emptyExport: 'Tambahkan setidaknya satu foto dulu.',
+
+  howTitle: 'Cara kerjanya',
+  steps: [
+    ["Tambah foto", "Letakkan di kanvas atau pilih dari ponsel. Tangkapan layar juga bisa ditempel dengan Ctrl+V."],
+    ["Pilih tata letak", "Foto otomatis masuk ke sel yang cocok dengan bentuknya."],
+    ["Percantik", "Atur jarak, sudut, dan latar. Tambahkan keterangan atau taruh foto kedua di atasnya, lalu geser semuanya sampai pas."],
+    ["Unduh", "JPG, PNG, atau WebP, hingga 4320 px."],
+  ],
+  featTitle: 'Untuk kolase yang cepat dan rapi',
+  features: [
+    ["Privat sejak awal", "Tidak ada yang diunggah. Kolase digambar langsung di browser, jadi tidak perlu membuat akun dan tidak ada watermark."],
+    ["Ubah ukuran sel dengan menyeret", "Pegang garis di antara dua foto lalu geser."],
+    ["Ukuran pas untuk media sosial", "1:1, 4:5, dan 9:16 diekspor sebagai 1080 × 1080, 1080 × 1350, dan 1080 × 1920. Postingan dan story pas tanpa terpotong."],
+    ["Sambung tangkapan layar", "Obrolan panjang atau panorama dalam satu gambar."],
+    ["Semua bisa diurungkan", "Ada yang salah? Ctrl+Z membatalkan setiap perubahan, dari tata letak sampai teks, dan Ctrl+Shift+Z mengembalikan semuanya."],
+    ["Di perangkat apa pun", "Ponsel, tablet, atau laptop, di browser modern apa pun."],
+  ],
+  faqTitle: 'Pertanyaan',
+  faq: [
+    ["Apakah gratis?", "Ya, sepenuhnya."],
+    ["Apakah fotoku diunggah ke suatu tempat?", "Tidak. Kolase digambar di browser dan foto tetap di perangkatmu sepanjang waktu. Tutup tab dan foto hilang."],
+    ["Berapa banyak foto yang bisa dipakai?", "Hingga 16 di template dan hingga 100 di grid sendiri. Fitur sambung tidak punya batas tetap."],
+    ["Seberapa besar hasilnya?", "1080, 2160, atau 4320 px di sisi pendek. Untuk story, 9:16 di 1080 menghasilkan tepat 1080 × 1920, ukuran yang diminta Instagram dan TikTok."],
+    ["Format apa yang bisa dibuka?", "Apa pun yang bisa ditampilkan browser: JPG, PNG, WebP, AVIF, GIF. HEIC terbuka di Safari."],
+    ["Bisa membuat PNG transparan?", "Bisa. Pilih latar transparan dan ekspor sebagai PNG."],
+  ],
+  footer: 'Foto diproses di perangkatmu dan tidak pernah diunggah.',
+};
+
+export default id;

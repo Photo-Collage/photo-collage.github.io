@@ -1,0 +1,120 @@
+---
+import Base from './Base.astro';
+import Art from './Art.astro';
+import Icon from './Icon.astro';
+import ToolGrid from './ToolGrid.astro';
+import Steps from './Steps.astro';
+import Faq from './Faq.astro';
+import Closing from './Closing.astro';
+import { BRAND, LANGS, langPath, type Lang } from '../i18n';
+import { TEMPLATES, compute } from '../scripts/layout';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const info = LANGS[lang];
+const t = info.strings;
+const home = langPath(lang);
+const studio = home + 'studio/';
+const site = Astro.site ?? new URL('https://photo-collage.github.io');
+
+const LAYOUTS = ['2h', '3-left', '4-grid', '4-mason', '5-top', '6-feature', '7-feature', '9-grid', '9-feature', '12-grid'];
+const layouts = LAYOUTS.map((id) => {
+  const tpl = TEMPLATES.find((x) => x.id === id)!;
+  return { id, n: tpl.n, cells: compute(tpl.tree(), { x: 2, y: 2, w: 56, h: 56 }, 3).cells };
+});
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebApplication',
+      name: BRAND,
+      alternateName: t.meta.title,
+      url: new URL(home, site).href,
+      image: new URL('/icon-512.png', site).href,
+      applicationCategory: 'MultimediaApplication',
+      operatingSystem: 'Any',
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+      inLanguage: info.hreflang,
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: t.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+    },
+  ],
+};
+---
+
+<Base lang={lang} path="" title={t.meta.title} description={t.meta.description} jsonLd={jsonLd}>
+  <main id="main">
+    <section class="hero">
+      <div class="hero-copy">
+        <h1>{t.heroTitle}</h1>
+        <p class="lead">{t.heroText}</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary btn-large" href={studio}>{t.heroCta}<Icon name="arrow" size={18} /></a>
+          <a class="btn btn-large" href={`${home}photo-stitcher/`}>{t.heroSecondary}</a>
+        </div>
+        <p class="hint">{t.heroNote}</p>
+      </div>
+      <a class="hero-art" href={`${studio}?preset=collage-with-text`} tabindex="-1" aria-hidden="true">
+        <Art id="hero" preset={{ mode: 'templates', tpl: '4-mason', ratio: '4:5' }} caption={t.sampleCaption} width={480} photos />
+      </a>
+    </section>
+
+    <div class="sections">
+      <section id="tools" aria-labelledby="tools-h">
+        <h2 id="tools-h">{t.toolsTitle}</h2>
+        <ToolGrid lang={lang} />
+      </section>
+
+      <section id="how" aria-labelledby="how-h">
+        <h2 id="how-h">{t.howTitle}</h2>
+        <Steps lang={lang} />
+      </section>
+
+      <section aria-labelledby="layouts-h">
+        <h2 id="layouts-h">{t.layoutsTitle}</h2>
+        <p class="section-lead">{t.layoutsText}</p>
+        <ul class="layout-strip">
+          {
+            layouts.map((l) => (
+              <li>
+                <a href={`${studio}?tpl=${l.id}`} aria-label={`${t.openEditor}: ${l.id}`}>
+                  <svg viewBox="0 0 60 60" aria-hidden="true">
+                    {l.cells.map((c) => (
+                      <rect x={c.x} y={c.y} width={c.w} height={c.h} rx="2" />
+                    ))}
+                  </svg>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+
+      <section aria-labelledby="feat-h">
+        <h2 id="feat-h">{t.featTitle}</h2>
+        <div class="features">
+          {
+            t.features.map(([title, text]) => (
+              <div>
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </div>
+            ))
+          }
+        </div>
+      </section>
+
+      <section id="faq" aria-labelledby="faq-h" class="faq">
+        <h2 id="faq-h">{t.faqTitle}</h2>
+        <Faq lang={lang} />
+      </section>
+    </div>
+
+    <Closing lang={lang} />
+  </main>
+</Base>

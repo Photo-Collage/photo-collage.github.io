@@ -1,0 +1,97 @@
+import type { Strings } from './en';
+
+const de: Strings = {
+  meta: {
+    title: "Fotocollage online erstellen: kostenlos, ohne Anmeldung",
+    description:
+      'Kostenlose Fotocollage online: über 30 Layouts, Raster, Bilder verbinden, Text und Überlagerung. Export bis 4K. Ohne Anmeldung, ohne Upload.',
+  },
+  skip: 'Zum Editor springen',
+  language: 'Sprache',
+
+  layout: 'Layout',
+  modeTemplates: 'Vorlagen',
+  modeGrid: 'Raster',
+  modeStitch: 'Verbinden',
+  rows: 'Zeilen',
+  cols: 'Spalten',
+  stitchHint: 'Fotos werden Kante an Kante in ihren Originalproportionen verbunden. Ideal für Screenshots und Panoramen.',
+  vertical: 'Vertikal',
+  horizontal: 'Horizontal',
+  photosCount: '{n} Fotos',
+
+  style: 'Stil',
+  ratio: 'Format',
+  ratioAuto: 'Auto',
+  spacing: 'Abstand',
+  border: 'Rand',
+  corners: 'Ecken',
+  background: 'Hintergrund',
+  transparent: 'Transparent',
+  customColor: 'Eigene Farbe',
+
+  export: 'Export',
+  format: 'Dateityp',
+  resolution: 'Auflösung',
+  quality: 'Qualität',
+  download: 'Herunterladen',
+  copy: 'Kopieren',
+  share: 'Teilen',
+  copied: 'In die Zwischenablage kopiert',
+  downloaded: 'Heruntergeladen',
+  copyFailed: 'Dein Browser hat das Kopieren blockiert. Nutze Herunterladen.',
+
+  dropTitle: 'Fotos hier ablegen',
+  dropText: 'oder mit Strg+V einfügen. Die Fotos bleiben auf deinem Gerät.',
+  dropTitleTouch: "Fang mit deinen Fotos an",
+  dropTextTouch: "Wähle sie aus der Galerie. Die Fotos bleiben auf deinem Gerät.",
+  addPhotos: 'Fotos hinzufügen',
+  photos: 'Fotos',
+  shuffle: 'Mischen',
+  clear: 'Alle entfernen',
+  removePhoto: 'Foto entfernen',
+  trayHint: 'Ziehe ein Foto in ein Feld, oder wähle ein Feld und tippe auf ein Foto.',
+  undo: 'Rückgängig',
+  redo: 'Wiederholen',
+
+  zoomIn: 'Vergrößern',
+  zoomOut: 'Verkleinern',
+  rotate: 'Drehen',
+  flip: 'Spiegeln',
+  replace: 'Ersetzen',
+  emptyCell: 'Aus dem Feld entfernen',
+  cellHint: 'Ziehen verschiebt das Foto im Feld. Auf ein anderes Feld ziehen tauscht die Fotos.',
+
+  dropping: 'Loslassen, um Fotos hinzuzufügen',
+  loadError: '{name} lässt sich nicht öffnen. Versuche JPG, PNG, WebP oder AVIF.',
+  emptyExport: 'Füge zuerst mindestens ein Foto hinzu.',
+
+  howTitle: 'So funktioniert’s',
+  steps: [
+    ["Fotos hinzufügen", "Zieh sie auf die Fläche oder wähl sie auf dem Handy aus. Ein Screenshot lässt sich auch mit Strg+V einfügen."],
+    ["Layout wählen", "Die Fotos landen in Feldern, die zu ihrer Form passen."],
+    ["Gestalten", "Stell Abstand, Ecken und Hintergrund ein. Füge einen Text hinzu oder leg ein zweites Foto darüber, und schieb alles hin und her, bis es passt."],
+    ["Herunterladen", "JPG, PNG oder WebP, bis 4320 px."],
+  ],
+  featTitle: 'Für schnelle, saubere Collagen',
+  features: [
+    ["Privat von Grund auf", "Nichts wird hochgeladen. Die Collage entsteht direkt im Browser, also gibt es kein Konto und kein Wasserzeichen."],
+    ["Felder per Ziehen anpassen", "Greif die Linie zwischen zwei Fotos und verschieb sie."],
+    ["Exakte Größen für Social Media", "1:1, 4:5 und 9:16 werden als 1080 × 1080, 1080 × 1350 und 1080 × 1920 exportiert. Posts und Storys passen ohne Zuschnitt."],
+    ["Screenshots zusammenfügen", "Ein langer Chat oder ein Panorama in einem Bild."],
+    ["Alles rückgängig machen", "Etwas verbockt? Strg+Z macht jede Änderung rückgängig, vom Layout bis zum Text, und Strg+Umschalt+Z holt alles zurück."],
+    ["Auf jedem Gerät", "Handy, Tablet oder Laptop, in jedem aktuellen Browser."],
+  ],
+  faqTitle: 'Fragen',
+  faq: [
+    ["Ist das kostenlos?", "Ja, komplett."],
+    ["Werden meine Fotos hochgeladen?", "Nein. Die Collage entsteht im Browser, und die Fotos bleiben die ganze Zeit auf deinem Gerät. Tab schließen, und sie sind weg."],
+    ["Wie viele Fotos kann ich verwenden?", "Bis 16 in einer Vorlage und bis 100 in einem eigenen Raster. Beim Verbinden gibt es keine feste Grenze."],
+    ["Wie groß wird das Bild?", "1080, 2160 oder 4320 px an der kurzen Seite. Für Storys ergibt 9:16 bei 1080 genau 1080 × 1920, die Größe, die Instagram und TikTok erwarten."],
+    ["Welche Formate kann ich öffnen?", "Alles, was dein Browser anzeigt: JPG, PNG, WebP, AVIF, GIF. HEIC öffnet sich in Safari."],
+    ["Geht ein transparentes PNG?", "Ja. Wähle den transparenten Hintergrund und exportiere als PNG."],
+  ],
+  footer: 'Fotos werden auf deinem Gerät verarbeitet und nie hochgeladen.',
+};
+
+export default de;

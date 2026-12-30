@@ -1,0 +1,97 @@
+import type { Strings } from './en';
+
+const nl: Strings = {
+  meta: {
+    title: "Fotocollage maken online: gratis, zonder account",
+    description:
+      'Gratis fotocollage online maken: 30+ indelingen, rasters, plakken, tekst en foto’s over elkaar. Export tot 4K. Zonder account of upload.',
+  },
+  skip: 'Naar de editor',
+  language: 'Taal',
+
+  layout: 'Indeling',
+  modeTemplates: 'Sjablonen',
+  modeGrid: 'Raster',
+  modeStitch: 'Plakken',
+  rows: 'Rijen',
+  cols: 'Kolommen',
+  stitchHint: 'Foto’s worden rand aan rand samengevoegd in hun oorspronkelijke verhoudingen. Handig voor screenshots en panorama’s.',
+  vertical: 'Verticaal',
+  horizontal: 'Horizontaal',
+  photosCount: '{n} foto’s',
+
+  style: 'Stijl',
+  ratio: 'Formaat',
+  ratioAuto: 'Auto',
+  spacing: 'Tussenruimte',
+  border: 'Rand',
+  corners: 'Hoeken',
+  background: 'Achtergrond',
+  transparent: 'Transparant',
+  customColor: 'Eigen kleur',
+
+  export: 'Exporteren',
+  format: 'Bestandstype',
+  resolution: 'Resolutie',
+  quality: 'Kwaliteit',
+  download: 'Downloaden',
+  copy: 'Kopiëren',
+  share: 'Delen',
+  copied: 'Gekopieerd naar klembord',
+  downloaded: 'Gedownload',
+  copyFailed: 'Je browser blokkeerde het kopiëren. Gebruik Downloaden.',
+
+  dropTitle: 'Sleep je foto’s hierheen',
+  dropText: 'of plak ze met Ctrl+V. De foto’s blijven op je apparaat.',
+  dropTitleTouch: "Begin met je foto’s",
+  dropTextTouch: "Kies ze uit je galerij. Ze blijven op je apparaat.",
+  addPhotos: 'Foto’s toevoegen',
+  photos: 'Foto’s',
+  shuffle: 'Husselen',
+  clear: 'Alles verwijderen',
+  removePhoto: 'Foto verwijderen',
+  trayHint: 'Sleep een foto naar een vak, of kies een vak en tik op een foto.',
+  undo: 'Ongedaan maken',
+  redo: 'Opnieuw',
+
+  zoomIn: 'Inzoomen',
+  zoomOut: 'Uitzoomen',
+  rotate: 'Draaien',
+  flip: 'Spiegelen',
+  replace: 'Vervangen',
+  emptyCell: 'Uit vak halen',
+  cellHint: 'Sleep om de foto in het vak te verschuiven. Sleep naar een ander vak om te wisselen.',
+
+  dropping: 'Loslaten om foto’s toe te voegen',
+  loadError: '{name} kan niet worden geopend. Probeer JPG, PNG, WebP of AVIF.',
+  emptyExport: 'Voeg eerst minstens één foto toe.',
+
+  howTitle: 'Zo werkt het',
+  steps: [
+    ["Voeg foto’s toe", "Sleep ze naar het canvas of kies ze op je telefoon. Een screenshot plakken met Ctrl+V kan ook."],
+    ["Kies een indeling", "De foto’s komen in vakken die bij hun vorm passen."],
+    ["Maak het af", "Stel tussenruimte, hoeken en achtergrond in. Voeg tekst toe of leg een tweede foto erbovenop, en schuif alles rond tot het goed voelt."],
+    ["Download", "JPG, PNG of WebP, tot 4320 px."],
+  ],
+  featTitle: 'Voor snelle, strakke collages',
+  features: [
+    ["Privé vanaf het begin", "Er wordt niets geüpload. De collage wordt in je browser getekend, dus geen account om aan te maken en geen watermerk om weg te halen."],
+    ["Vakken aanpassen door te slepen", "Pak de lijn tussen twee foto’s en verschuif hem."],
+    ["Exacte formaten voor social media", "1:1, 4:5 en 9:16 worden 1080 × 1080, 1080 × 1350 en 1080 × 1920. Posts en stories passen zonder bijsnijden."],
+    ["Screenshots aan elkaar plakken", "Een lange chat of een panorama in één afbeelding."],
+    ["Alles ongedaan maken", "Iets misgegaan? Ctrl+Z draait elke wijziging terug, van indeling tot tekst, en Ctrl+Shift+Z zet alles weer terug."],
+    ["Op elk apparaat", "Telefoon, tablet of laptop, in elke moderne browser."],
+  ],
+  faqTitle: 'Vragen',
+  faq: [
+    ["Is het gratis?", "Ja, helemaal."],
+    ["Worden mijn foto’s ergens geüpload?", "Nee. De collage wordt in je browser getekend en de foto’s blijven de hele tijd op je apparaat. Sluit het tabblad en ze zijn weg."],
+    ["Hoeveel foto’s kan ik gebruiken?", "Tot 16 in een sjabloon en tot 100 in een eigen raster. Plakken heeft geen vaste limiet."],
+    ["Hoe groot wordt het resultaat?", "1080, 2160 of 4320 px aan de korte kant. Voor stories geeft 9:16 op 1080 precies 1080 × 1920, het formaat dat Instagram en TikTok verwachten."],
+    ["Welke bestanden kan ik openen?", "Alles wat je browser kan tonen: JPG, PNG, WebP, AVIF, GIF. HEIC opent in Safari."],
+    ["Kan ik een transparante PNG maken?", "Ja. Kies de transparante achtergrond en exporteer als PNG."],
+  ],
+  footer: 'Foto’s worden op je apparaat verwerkt en nooit geüpload.',
+};
+
+export default nl;

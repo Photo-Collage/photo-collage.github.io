@@ -1,0 +1,97 @@
+import type { Strings } from './en';
+
+const hu: Strings = {
+  meta: {
+    title: 'Fotókollázs online: ingyen, regisztráció nélkül',
+    description:
+      'Ingyenes online fotókollázs. 30+ elrendezés, rács, összefűzés, szöveg és kép a képen. Export 4K-ig. Regisztráció nélkül, a képek nálad maradnak.',
+  },
+  skip: 'Ugrás a szerkesztőhöz',
+  language: 'Nyelv',
+
+  layout: 'Elrendezés',
+  modeTemplates: 'Sablonok',
+  modeGrid: 'Rács',
+  modeStitch: 'Összefűzés',
+  rows: 'Sorok',
+  cols: 'Oszlopok',
+  stitchHint: 'A képek széltől szélig, eredeti arányukban kapcsolódnak. Képernyőképekhez és panorámákhoz jó.',
+  vertical: 'Függőleges',
+  horizontal: 'Vízszintes',
+  photosCount: '{n} kép',
+
+  style: 'Stílus',
+  ratio: 'Méret',
+  ratioAuto: 'Automatikus',
+  spacing: 'Térköz',
+  border: 'Keret',
+  corners: 'Sarkok',
+  background: 'Háttér',
+  transparent: 'Átlátszó',
+  customColor: 'Saját szín',
+
+  export: 'Exportálás',
+  format: 'Formátum',
+  resolution: 'Felbontás',
+  quality: 'Minőség',
+  download: 'Letöltés',
+  copy: 'Másolás',
+  share: 'Megosztás',
+  copied: 'Vágólapra másolva',
+  downloaded: 'Letöltve',
+  copyFailed: 'A böngésző letiltotta a másolást. Használd a Letöltést.',
+
+  dropTitle: 'Húzd ide a képeket',
+  dropText: 'vagy illeszd be Ctrl+V-vel. A képek az eszközödön maradnak.',
+  dropTitleTouch: "Kezdd a képeiddel",
+  dropTextTouch: "Válaszd ki őket a galériából. A képek az eszközödön maradnak.",
+  addPhotos: 'Képek hozzáadása',
+  photos: 'Képek',
+  shuffle: 'Keverés',
+  clear: 'Összes törlése',
+  removePhoto: 'Kép eltávolítása',
+  trayHint: 'Húzz egy képet egy cellába, vagy válassz cellát és koppints egy képre.',
+  undo: 'Visszavonás',
+  redo: 'Újra',
+
+  zoomIn: 'Nagyítás',
+  zoomOut: 'Kicsinyítés',
+  rotate: 'Forgatás',
+  flip: 'Tükrözés',
+  replace: 'Csere',
+  emptyCell: 'Eltávolítás a cellából',
+  cellHint: 'Húzással mozgatod a cellán belül. Másik cellára húzva felcseréled őket.',
+
+  dropping: 'Engedd el a képek hozzáadásához',
+  loadError: 'A(z) {name} nem nyitható meg. Próbáld JPG, PNG, WebP vagy AVIF formátumban.',
+  emptyExport: 'Előbb adj hozzá legalább egy képet.',
+
+  howTitle: 'Hogyan működik',
+  steps: [
+    ['Add hozzá a képeket', 'Húzd őket a vászonra, vagy válaszd ki a telefonodról. Egy Ctrl+V-vel beillesztett képernyőkép is jó.'],
+    ['Válassz elrendezést', 'A képek az alakjukhoz illő cellákba kerülnek.'],
+    ['Szabd magadra', 'Állítsd a térközt, a sarkokat és a hátteret. Írj feliratot vagy tegyél egy másik képet fölé, és húzogasd, amíg jó nem lesz.'],
+    ['Töltsd le', 'JPG, PNG vagy WebP, akár 4320 px.'],
+  ],
+  featTitle: 'Gyors, letisztult kollázsokhoz',
+  features: [
+    ['Eleve privát', 'Semmi sem kerül feltöltésre. A kollázs a böngésződben készül, így nem kell fiók, és nincs eltávolítandó vízjel sem.'],
+    ['Átméretezés húzással', 'Fogd meg a két kép közötti vonalat, és mozdítsd el.'],
+    ['Pontos közösségi méretek', 'Az 1:1, 4:5 és 9:16 1080 × 1080, 1080 × 1350 és 1080 × 1920 méretben készül. Posztok és storyk vágás nélkül férnek el.'],
+    ['Képernyőképek összefűzése', 'Egy hosszú csevegésből vagy panorámából egyetlen kép lesz.'],
+    ['Minden visszavonható', 'Elrontottad? A Ctrl+Z minden változtatást visszalép az elrendezéstől a feliratig, a Ctrl+Shift+Z pedig visszahozza.'],
+    ['Minden eszközön megy', 'Telefon, tablet vagy laptop, bármely modern böngészőben.'],
+  ],
+  faqTitle: 'Kérdések',
+  faq: [
+    ['Ingyenes?', 'Igen, teljesen.'],
+    ['Feltöltődnek valahová a képeim?', 'Nem. A kollázs a böngészőben készül, a képek végig az eszközödön maradnak. Bezárod a lapot, és eltűnnek.'],
+    ['Hány képet használhatok?', 'Sablonban legfeljebb 16-ot, saját rácsban 100-at. Az összefűzésnek nincs fix korlátja.'],
+    ['Mekkora lesz a kép?', 'A rövidebb oldalon 1080, 2160 vagy 4320 px. Storyhoz a 9:16 1080-on pontosan 1080 × 1920, amit az Instagram és a TikTok vár.'],
+    ['Milyen formátumokat nyithatok meg?', 'Bármit, amit a böngésző meg tud jeleníteni: JPG, PNG, WebP, AVIF, GIF. A HEIC Safariban nyílik meg.'],
+    ['Készíthetek átlátszó PNG-t?', 'Igen. Válaszd az átlátszó hátteret, és exportálj PNG-be.'],
+  ],
+  footer: 'A képek az eszközödön dolgozódnak fel, és soha nem kerülnek feltöltésre.',
+};
+
+export default hu;

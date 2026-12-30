@@ -1,0 +1,18 @@
+---
+import Base from './Base.astro';
+import Editor from './Editor.astro';
+import { BRAND, LANGS, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = LANGS[lang].strings;
+---
+
+<Base lang={lang} path="studio/" title={`${t.studioTitle} | ${BRAND}`} description={t.heroText} variant="studio" noindex>
+  <main>
+    <h1 class="visually-hidden">{t.studioTitle}</h1>
+    <Editor t={t} />
+  </main>
+</Base>

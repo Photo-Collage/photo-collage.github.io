@@ -1,0 +1,154 @@
+---
+// Privacy policy for the website and the Android app. Linked from the footer, the app home
+// and the Google Play listing: https://photo-collage.github.io/privacy/
+import Base from './Base.astro';
+import { BRAND, PRIVACY_LANGS, type Lang } from '../i18n';
+
+interface Props {
+  lang: 'en' | 'ru';
+}
+const { lang } = Astro.props;
+const REPO = 'https://github.com/Photo-Collage/photo-collage.github.io';
+const UPDATED = '2026-12-30';
+
+const C = {
+  en: {
+    title: `Privacy policy | ${BRAND}`,
+    description: 'Collage does not upload your photos, has no accounts, ads or analytics. What the website and the Android app store and why.',
+    h1: 'Privacy policy',
+    updated: 'Last updated 30 December 2026',
+    lead: 'Short version: your photos never leave your device. There are no accounts, no ads, no analytics and no tracking cookies, on the website or in the Android app.',
+    sections: [
+      ['Your photos', [
+        'The editor works entirely inside your browser or the app. Photos are read from your device, the collage is drawn on your device and saved back to it. Nothing is sent to a server, because there is no server that could receive it.',
+        'We never see your photos, captions or finished collages.',
+      ]],
+      ['The Android app', [
+        'The app collects no personal data and shares nothing with third parties. It contains no advertising or analytics code.',
+        'It asks for no storage, camera or contacts permissions. You pick photos through the standard Android picker, which gives the app only the photos you choose. Saved collages go to a "Collage" album in your gallery. When you tap Share, the image is passed to the app you select, and what happens next is up to that app.',
+        'The app makes no network requests while you use it. Everything it needs is inside the app.',
+      ]],
+      ['What is stored on your device', [
+        'A few settings are kept in your browser or app storage so they are there next time: the language you picked, the last export format, size and quality, and the collage spacing and colors. On the website we also remember the GitHub star count for an hour.',
+        'This never leaves your device. Clearing site data or the app\'s storage removes it.',
+      ]],
+      ['The website', [
+        'The site is static and hosted on GitHub Pages. Like any web host, GitHub receives technical data such as your IP address when your browser loads a page. See the GitHub Privacy Statement for how GitHub handles it.',
+        'The Star button asks api.github.com for the repository star count, at most once an hour. The app does not do this.',
+        'There are no cookies, no ad networks, no fonts or scripts from other companies.',
+      ]],
+      ['Children', [
+        'Collage is a general tool and collects no data from anyone, including children.',
+      ]],
+      ['Changes and contact', [
+        'If this policy changes, the new version will be published on this page with a new date.',
+        'Questions? Open an issue on GitHub.',
+      ]],
+    ],
+    issues: 'Open an issue',
+    ghPrivacy: 'GitHub Privacy Statement',
+  },
+  ru: {
+    title: `Политика конфиденциальности | ${BRAND}`,
+    description: 'Collage не загружает ваши фото, в нём нет аккаунтов, рекламы и аналитики. Что хранят сайт и приложение для Android и зачем.',
+    h1: 'Политика конфиденциальности',
+    updated: 'Обновлено 30 декабря 2026 года',
+    lead: 'Коротко: ваши фото не покидают устройство. Ни на сайте, ни в приложении для Android нет аккаунтов, рекламы, аналитики и следящих cookie.',
+    sections: [
+      ['Ваши фото', [
+        'Редактор работает целиком в браузере или в приложении. Фото читаются с устройства, коллаж рисуется на нём же и туда же сохраняется. На сервер ничего не отправляется: принимать такие данные просто некому.',
+        'Мы не видим ни ваших фото, ни надписей, ни готовых коллажей.',
+      ]],
+      ['Приложение для Android', [
+        'Приложение не собирает персональные данные и ничего не передаёт третьим лицам. В нём нет рекламы и кода аналитики.',
+        'Оно не просит доступ к памяти, камере или контактам. Фото выбираются через стандартное окно Android, и приложение получает только те снимки, которые вы отметили. Готовые коллажи сохраняются в альбом «Collage» в галерее. Когда вы нажимаете «Поделиться», картинка уходит в выбранное вами приложение, и дальше она подчиняется его правилам.',
+        'Во время работы приложение не делает сетевых запросов. Всё нужное уже лежит внутри.',
+      ]],
+      ['Что хранится на устройстве', [
+        'Несколько настроек остаются в памяти браузера или приложения, чтобы не выбирать их заново: язык, формат, размер и качество последнего сохранения, отступы и цвета коллажа. На сайте ещё на час запоминается число звёзд на GitHub.',
+        'Эти данные никуда не отправляются. Очистка данных сайта или приложения их удаляет.',
+      ]],
+      ['Сайт', [
+        'Сайт статический и размещён на GitHub Pages. Как и любой хостинг, GitHub получает технические данные, например IP-адрес, когда браузер загружает страницу. Как GitHub их обрабатывает, описано в его политике конфиденциальности.',
+        'Кнопка Star не чаще раза в час запрашивает у api.github.com число звёзд репозитория. Приложение этого не делает.',
+        'Cookie, рекламных сетей, сторонних шрифтов и скриптов нет.',
+      ]],
+      ['Дети', [
+        'Collage рассчитан на всех и не собирает данные ни у кого, в том числе у детей.',
+      ]],
+      ['Изменения и связь', [
+        'Если политика изменится, новая версия появится на этой странице с новой датой.',
+        'Есть вопросы? Создайте issue на GitHub.',
+      ]],
+    ],
+    issues: 'Создать issue',
+    ghPrivacy: 'Политика конфиденциальности GitHub',
+  },
+}[lang];
+---
+
+<Base lang={lang as Lang} path="privacy/" title={C.title} description={C.description} langs={PRIVACY_LANGS} redirect={lang === 'en'}>
+  <main id="main" class="legal">
+    <h1>{C.h1}</h1>
+    <p class="legal-date"><time datetime={UPDATED}>{C.updated}</time></p>
+    <p class="legal-lead">{C.lead}</p>
+    {
+      C.sections.map(([h, ps]) => (
+        <section>
+          <h2>{h}</h2>
+          {(ps as string[]).map((p) => <p>{p}</p>)}
+        </section>
+      ))
+    }
+    <p class="legal-links">
+      <a href={`${REPO}/issues`} target="_blank" rel="noopener">{C.issues}</a>
+      <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">{C.ghPrivacy}</a>
+    </p>
+  </main>
+</Base>
+
+<style>
+  .legal {
+    max-width: 68ch;
+    margin: 0 auto;
+    padding: 56px 24px 88px;
+    line-height: 1.65;
+  }
+  h1 {
+    margin: 0 0 8px;
+    font-size: clamp(32px, 5vw, 46px);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+  h2 {
+    margin: 40px 0 10px;
+    font-size: 21px;
+    line-height: 1.3;
+  }
+  p {
+    margin: 0 0 14px;
+    color: var(--ink-2);
+  }
+  .legal-date {
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .legal-lead {
+    margin-top: 24px;
+    padding: 18px 20px;
+    border-radius: var(--radius-s, 12px);
+    background: var(--line-2);
+    color: var(--ink);
+    font-size: 18px;
+  }
+  .legal-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+    margin-top: 40px;
+  }
+  .legal-links a {
+    color: var(--accent);
+    font-weight: 600;
+  }
+</style>

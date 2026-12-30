@@ -1,0 +1,28 @@
+---
+import Art from './Art.astro';
+import { LANGS, langPath, type Lang } from '../i18n';
+import { TOOLS } from '../tools';
+
+interface Props {
+  lang: Lang;
+  exclude?: string;
+}
+const { lang, exclude } = Astro.props;
+const t = LANGS[lang].strings;
+const home = langPath(lang);
+const list = TOOLS.filter((tool) => tool.slug !== exclude);
+---
+
+<ul class="tool-grid">
+  {
+    list.map((tool) => (
+      <li>
+        <a href={`${home}${tool.slug}/`}>
+          <Art id={`ti-${tool.slug}`} class="tool-art" preset={tool.preset} caption={'text' in tool.preset ? ' ' : undefined} width={120} photos />
+          <span class="tool-name">{t.tools[tool.slug].name}</span>
+          <span class="tool-text">{t.tools[tool.slug].card}</span>
+        </a>
+      </li>
+    ))
+  }
+</ul>

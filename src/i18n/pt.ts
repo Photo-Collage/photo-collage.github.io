@@ -1,0 +1,97 @@
+import type { Strings } from './en';
+
+const pt: Strings = {
+  meta: {
+    title: "Fazer colagem de fotos online: grátis, sem cadastro",
+    description:
+      'Faça colagens de fotos grátis online: 30+ layouts, grades, junção, texto e sobreposição. Exporte até 4K. Sem cadastro, fotos no seu aparelho.',
+  },
+  skip: 'Ir para o editor',
+  language: 'Idioma',
+
+  layout: 'Layout',
+  modeTemplates: 'Modelos',
+  modeGrid: 'Grade',
+  modeStitch: 'Juntar',
+  rows: 'Linhas',
+  cols: 'Colunas',
+  stitchHint: 'As fotos são unidas lado a lado nas proporções originais. Ótimo para capturas de tela e panoramas.',
+  vertical: 'Vertical',
+  horizontal: 'Horizontal',
+  photosCount: '{n} fotos',
+
+  style: 'Estilo',
+  ratio: 'Tamanho',
+  ratioAuto: 'Auto',
+  spacing: 'Espaçamento',
+  border: 'Borda',
+  corners: 'Cantos',
+  background: 'Fundo',
+  transparent: 'Transparente',
+  customColor: 'Cor personalizada',
+
+  export: 'Exportar',
+  format: 'Formato',
+  resolution: 'Resolução',
+  quality: 'Qualidade',
+  download: 'Baixar',
+  copy: 'Copiar',
+  share: 'Compartilhar',
+  copied: 'Copiado para a área de transferência',
+  downloaded: 'Baixado',
+  copyFailed: 'Seu navegador bloqueou a cópia. Use Baixar.',
+
+  dropTitle: 'Solte as fotos aqui',
+  dropText: 'ou cole com Ctrl+V. As fotos ficam no seu dispositivo.',
+  dropTitleTouch: "Comece pelas suas fotos",
+  dropTextTouch: "Escolha na galeria. As fotos ficam no seu dispositivo.",
+  addPhotos: 'Adicionar fotos',
+  photos: 'Fotos',
+  shuffle: 'Embaralhar',
+  clear: 'Remover todas',
+  removePhoto: 'Remover foto',
+  trayHint: 'Arraste uma foto para uma célula, ou selecione uma célula e toque numa foto.',
+  undo: 'Desfazer',
+  redo: 'Refazer',
+
+  zoomIn: 'Aproximar',
+  zoomOut: 'Afastar',
+  rotate: 'Girar',
+  flip: 'Espelhar',
+  replace: 'Substituir',
+  emptyCell: 'Tirar da célula',
+  cellHint: 'Arraste para mover a foto dentro da célula. Solte em outra célula para trocar.',
+
+  dropping: 'Solte para adicionar fotos',
+  loadError: 'Não foi possível abrir {name}. Use JPG, PNG, WebP ou AVIF.',
+  emptyExport: 'Adicione pelo menos uma foto primeiro.',
+
+  howTitle: 'Como funciona',
+  steps: [
+    ["Adicione fotos", "Solte-as na tela ou escolha do celular. Dá para colar uma captura de tela com Ctrl+V."],
+    ["Escolha um layout", "As fotos vão sozinhas para as células que combinam com o formato delas."],
+    ["Personalize", "Ajuste o espaçamento, os cantos e o fundo. Adicione uma legenda ou coloque uma segunda foto por cima, e mexa em tudo até ficar do seu jeito."],
+    ["Baixe", "JPG, PNG ou WebP, até 4320 px."],
+  ],
+  featTitle: 'Colagens rápidas e limpas',
+  features: [
+    ["Privado por padrão", "Nada é enviado. A colagem é desenhada no próprio navegador, então não há conta para criar nem marca d’água para tirar."],
+    ["Células ajustáveis", "Pegue a linha entre duas fotos e mova."],
+    ["Tamanhos exatos para redes", "1:1, 4:5 e 9:16 saem em 1080 × 1080, 1080 × 1350 e 1080 × 1920. Posts e stories entram sem cortes."],
+    ["Junte capturas de tela", "Uma conversa longa ou um panorama em uma imagem só."],
+    ["Desfaça qualquer passo", "Deu errado? Ctrl+Z desfaz qualquer mudança, do layout à legenda, e Ctrl+Shift+Z traz tudo de volta."],
+    ["Em qualquer dispositivo", "Celular, tablet ou notebook, em qualquer navegador moderno."],
+  ],
+  faqTitle: 'Perguntas',
+  faq: [
+    ["É grátis?", "Sim, totalmente."],
+    ["Minhas fotos são enviadas para algum lugar?", "Não. A colagem é desenhada no navegador e as fotos ficam no seu dispositivo o tempo todo. Fechou a aba, elas somem."],
+    ["Quantas fotos posso usar?", "Até 16 em um modelo e até 100 em uma grade própria. Na junção não há limite fixo."],
+    ["Qual o tamanho do resultado?", "1080, 2160 ou 4320 px no lado menor. Para stories, 9:16 em 1080 dá exatamente 1080 × 1920, o tamanho que Instagram e TikTok esperam."],
+    ["Quais formatos posso abrir?", "Tudo o que o navegador exibe: JPG, PNG, WebP, AVIF, GIF. HEIC abre no Safari."],
+    ["Posso criar um PNG transparente?", "Sim. Escolha o fundo transparente e exporte em PNG."],
+  ],
+  footer: 'As fotos são processadas no seu dispositivo e nunca são enviadas.',
+};
+
+export default pt;

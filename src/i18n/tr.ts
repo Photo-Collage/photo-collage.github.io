@@ -1,0 +1,97 @@
+import type { Strings } from './en';
+
+const tr: Strings = {
+  meta: {
+    title: "Online fotoğraf kolajı yap: ücretsiz, üyeliksiz",
+    description:
+      'Ücretsiz online fotoğraf kolajı: 30+ düzen, ızgara, birleştirme, yazı ve fotoğraf bindirme. 4K’ya kadar indir. Üyelik yok, yükleme yok.',
+  },
+  skip: 'Düzenleyiciye geç',
+  language: 'Dil',
+
+  layout: 'Düzen',
+  modeTemplates: 'Şablonlar',
+  modeGrid: 'Izgara',
+  modeStitch: 'Birleştir',
+  rows: 'Satır',
+  cols: 'Sütun',
+  stitchHint: 'Fotoğraflar orijinal oranlarıyla kenar kenara birleştirilir. Ekran görüntüleri ve panoramalar için ideal.',
+  vertical: 'Dikey',
+  horizontal: 'Yatay',
+  photosCount: '{n} fotoğraf',
+
+  style: 'Stil',
+  ratio: 'Boyut',
+  ratioAuto: 'Otomatik',
+  spacing: 'Aralık',
+  border: 'Kenarlık',
+  corners: 'Köşeler',
+  background: 'Arka plan',
+  transparent: 'Şeffaf',
+  customColor: 'Özel renk',
+
+  export: 'Dışa aktar',
+  format: 'Dosya türü',
+  resolution: 'Çözünürlük',
+  quality: 'Kalite',
+  download: 'İndir',
+  copy: 'Kopyala',
+  share: 'Paylaş',
+  copied: 'Panoya kopyalandı',
+  downloaded: 'İndirildi',
+  copyFailed: 'Tarayıcın kopyalamayı engelledi. İndir’i kullan.',
+
+  dropTitle: 'Fotoğrafları buraya bırak',
+  dropText: 'ya da Ctrl+V ile yapıştır. Fotoğraflar cihazında kalır.',
+  dropTitleTouch: "Fotoğraflarınla başla",
+  dropTextTouch: "Galeriden seç. Fotoğraflar cihazında kalır.",
+  addPhotos: 'Fotoğraf ekle',
+  photos: 'Fotoğraflar',
+  shuffle: 'Karıştır',
+  clear: 'Tümünü kaldır',
+  removePhoto: 'Fotoğrafı kaldır',
+  trayHint: 'Bir fotoğrafı hücreye sürükle ya da bir hücre seçip fotoğrafa dokun.',
+  undo: 'Geri al',
+  redo: 'Yinele',
+
+  zoomIn: 'Yakınlaştır',
+  zoomOut: 'Uzaklaştır',
+  rotate: 'Döndür',
+  flip: 'Çevir',
+  replace: 'Değiştir',
+  emptyCell: 'Hücreden kaldır',
+  cellHint: 'Fotoğrafı hücre içinde kaydırmak için sürükle. Yer değiştirmek için başka bir hücreye bırak.',
+
+  dropping: 'Fotoğraf eklemek için bırak',
+  loadError: '{name} açılamadı. JPG, PNG, WebP veya AVIF dene.',
+  emptyExport: 'Önce en az bir fotoğraf ekle.',
+
+  howTitle: 'Nasıl çalışır',
+  steps: [
+    ["Fotoğraf ekle", "Tuvale bırak ya da telefonundan seç. Ctrl+V ile ekran görüntüsü de yapıştırabilirsin."],
+    ["Düzen seç", "Fotoğraflar biçimlerine uyan hücrelere kendiliğinden yerleşir."],
+    ["Kişiselleştir", "Aralığı, köşeleri ve arka planı ayarla. Bir yazı ekle ya da üstüne ikinci bir fotoğraf koy, sonra her şeyi içine sinene kadar kaydır."],
+    ["İndir", "JPG, PNG veya WebP, 4320 px’e kadar."],
+  ],
+  featTitle: 'Hızlı ve temiz kolajlar için',
+  features: [
+    ["Tamamen gizli", "Hiçbir şey yüklenmez. Kolaj doğrudan tarayıcında çizilir, bu yüzden açılacak hesap da silinecek filigran da yok."],
+    ["Sürükleyerek boyutlandır", "İki fotoğraf arasındaki çizgiyi tut ve kaydır."],
+    ["Sosyal medya için tam boyutlar", "1:1, 4:5 ve 9:16; 1080 × 1080, 1080 × 1350 ve 1080 × 1920 olarak çıkar. Gönderi ve hikâyeler kırpılmadan sığar."],
+    ["Ekran görüntülerini birleştir", "Uzun bir sohbet ya da panorama tek görselde."],
+    ["Her adımı geri al", "Bir şeyler mi ters gitti? Ctrl+Z düzenden yazıya kadar her değişikliği geri alır, Ctrl+Shift+Z hepsini geri getirir."],
+    ["Her cihazda", "Telefon, tablet ya da dizüstü, her güncel tarayıcıda."],
+  ],
+  faqTitle: 'Sorular',
+  faq: [
+    ["Ücretsiz mi?", "Evet, tamamen."],
+    ["Fotoğraflarım bir yere yükleniyor mu?", "Hayır. Kolaj tarayıcında çizilir ve fotoğraflar baştan sona cihazında kalır. Sekmeyi kapatınca silinirler."],
+    ["Kaç fotoğraf kullanabilirim?", "Şablonda 16’ya, kendi ızgarada 100’e kadar. Birleştirmede sabit bir sınır yok."],
+    ["Sonuç ne boyutta olur?", "Kısa kenarda 1080, 2160 veya 4320 px. Hikâyeler için 9:16 ve 1080, Instagram ile TikTok’un beklediği tam 1080 × 1920 boyutunu verir."],
+    ["Hangi dosyaları açabilirim?", "Tarayıcının gösterdiği her şey: JPG, PNG, WebP, AVIF, GIF. HEIC Safari’de açılır."],
+    ["Şeffaf PNG yapabilir miyim?", "Evet. Şeffaf arka planı seç ve PNG olarak dışa aktar."],
+  ],
+  footer: 'Fotoğraflar cihazında işlenir ve asla yüklenmez.',
+};
+
+export default tr;

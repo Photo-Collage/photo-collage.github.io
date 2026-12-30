@@ -1,0 +1,97 @@
+import type { Strings } from './en';
+
+const sv: Strings = {
+  meta: {
+    title: 'Gör ett fotokollage online: gratis, utan konto',
+    description:
+      'Gratis fotokollage online. Över 30 layouter, rutnät, sammanfogning, text och foton ovanpå foton. Export upp till 4K. Inget konto, bilderna stannar på din enhet.',
+  },
+  skip: 'Till redigeraren',
+  language: 'Språk',
+
+  layout: 'Layout',
+  modeTemplates: 'Mallar',
+  modeGrid: 'Rutnät',
+  modeStitch: 'Sammanfoga',
+  rows: 'Rader',
+  cols: 'Kolumner',
+  stitchHint: 'Bilderna fogas kant i kant med sina egna proportioner. Bra för skärmbilder och panoramor.',
+  vertical: 'Lodrätt',
+  horizontal: 'Vågrätt',
+  photosCount: '{n} bilder',
+
+  style: 'Stil',
+  ratio: 'Storlek',
+  ratioAuto: 'Auto',
+  spacing: 'Mellanrum',
+  border: 'Kant',
+  corners: 'Hörn',
+  background: 'Bakgrund',
+  transparent: 'Genomskinlig',
+  customColor: 'Egen färg',
+
+  export: 'Export',
+  format: 'Format',
+  resolution: 'Upplösning',
+  quality: 'Kvalitet',
+  download: 'Ladda ner',
+  copy: 'Kopiera',
+  share: 'Dela',
+  copied: 'Kopierat',
+  downloaded: 'Nedladdat',
+  copyFailed: 'Webbläsaren blockerade kopieringen. Använd Ladda ner i stället.',
+
+  dropTitle: 'Släpp bilder här',
+  dropText: 'eller klistra in med Ctrl+V. Bilderna stannar på din enhet.',
+  dropTitleTouch: "Börja med dina bilder",
+  dropTextTouch: "Välj dem i galleriet. Bilderna stannar på din enhet.",
+  addPhotos: 'Lägg till bilder',
+  photos: 'Bilder',
+  shuffle: 'Blanda',
+  clear: 'Rensa allt',
+  removePhoto: 'Ta bort bild',
+  trayHint: 'Dra en bild till en ruta, eller välj en ruta och tryck på en bild.',
+  undo: 'Ångra',
+  redo: 'Gör om',
+
+  zoomIn: 'Zooma in',
+  zoomOut: 'Zooma ut',
+  rotate: 'Rotera',
+  flip: 'Spegla',
+  replace: 'Byt ut',
+  emptyCell: 'Ta bort ur rutan',
+  cellHint: 'Dra för att flytta i rutan. Dra till en annan ruta för att byta plats.',
+
+  dropping: 'Släpp för att lägga till bilder',
+  loadError: 'Kunde inte öppna {name}. Prova JPG, PNG, WebP eller AVIF.',
+  emptyExport: 'Lägg till minst en bild först.',
+
+  howTitle: 'Så funkar det',
+  steps: [
+    ['Lägg till bilder', 'Släpp dem på ytan eller välj dem i mobilen. En skärmbild inklistrad med Ctrl+V går också bra.'],
+    ['Välj layout', 'Bilderna hamnar i rutor som passar deras form.'],
+    ['Gör den till din', 'Ändra mellanrum, hörn och bakgrund. Lägg till en bildtext eller en bild ovanpå och dra runt tills det ser rätt ut.'],
+    ['Ladda ner', 'JPG, PNG eller WebP, upp till 4320 px.'],
+  ],
+  featTitle: 'För snabba, rena kollage',
+  features: [
+    ['Privat från grunden', 'Inget laddas upp. Kollaget ritas direkt i din webbläsare, så det finns inget konto att skapa och ingen vattenstämpel att ta bort.'],
+    ['Ändra storlek genom att dra', 'Ta tag i linjen mellan två bilder och flytta den.'],
+    ['Exakta storlekar för sociala medier', '1:1, 4:5 och 9:16 exporteras som 1080 × 1080, 1080 × 1350 och 1080 × 1920. Inlägg och stories passar utan beskärning.'],
+    ['Foga ihop skärmbilder', 'Gör en lång chatt eller en panorama till en enda bild.'],
+    ['Ångra allt', 'Blev det fel? Ctrl+Z backar varje ändring, från layout till bildtext, och Ctrl+Shift+Z tar tillbaka allt.'],
+    ['Fungerar på alla enheter', 'Mobil, surfplatta eller dator, i vilken modern webbläsare som helst.'],
+  ],
+  faqTitle: 'Frågor',
+  faq: [
+    ['Är det gratis?', 'Ja, helt.'],
+    ['Laddas mina bilder upp någonstans?', 'Nej. Kollaget ritas i webbläsaren och bilderna stannar på din enhet hela tiden. Stäng fliken så är de borta.'],
+    ['Hur många bilder kan jag använda?', 'Upp till 16 i en mall och upp till 100 i ett eget rutnät. Sammanfogning har ingen fast gräns.'],
+    ['Hur stor blir bilden?', '1080, 2160 eller 4320 px på kortsidan. För stories ger 9:16 i 1080 exakt 1080 × 1920, den storlek Instagram och TikTok vill ha.'],
+    ['Vilka format kan jag öppna?', 'Allt som webbläsaren kan visa: JPG, PNG, WebP, AVIF, GIF. HEIC öppnas i Safari.'],
+    ['Kan jag göra en genomskinlig PNG?', 'Ja. Välj genomskinlig bakgrund och exportera som PNG.'],
+  ],
+  footer: 'Bilderna bearbetas på din enhet och laddas aldrig upp.',
+};
+
+export default sv;

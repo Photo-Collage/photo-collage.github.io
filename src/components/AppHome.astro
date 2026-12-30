@@ -1,0 +1,82 @@
+---
+// Start screen of the Android app: big tiles that open the studio in a mode.
+import Base from './Base.astro';
+import Art from './Art.astro';
+import Icon from './Icon.astro';
+import { BRAND, DEFAULT_LANG, LANGS, PRIVACY_LANGS, langPath, type Lang } from '../i18n';
+import { TOOLS } from '../tools';
+import { TEMPLATES, compute } from '../scripts/layout';
+import scrapData from '../data/scrap.json';
+
+const BASE = import.meta.env.BASE_URL.replace(/\/$/, '');
+const themes = Object.keys(scrapData);
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = LANGS[lang].strings;
+const studio = langPath(lang) + 'studio/';
+const LAYOUTS = ['2h', '3-left', '4-grid', '4-mason', '5-top', '6-feature', '9-grid', '12-grid'];
+const layouts = LAYOUTS.map((id) => {
+  const tpl = TEMPLATES.find((x) => x.id === id)!;
+  return { id, cells: compute(tpl.tree(), { x: 2, y: 2, w: 56, h: 56 }, 3).cells };
+});
+---
+
+<Base lang={lang} path="app/" title={BRAND} description={t.meta.description} variant="app" noindex>
+  <main id="main" class="app-home">
+    <a class="app-main-tile" href={studio}>
+      <Art id="app-hero" preset={{ mode: 'templates', tpl: '4-mason', ratio: '4:5' }} caption={t.sampleCaption} width={240} class="app-main-art" photos />
+      <span class="app-main-text">
+        <span class="app-main-title">{t.heroCta}</span>
+        <span class="app-main-note">{t.closingText}</span>
+      </span>
+      <span class="app-main-go" aria-hidden="true"><Icon name="arrow" size={22} /></span>
+    </a>
+
+    <ul class="app-tiles">
+      {
+        TOOLS.map((tool) => (
+          <li>
+            <a href={`${studio}?preset=${tool.slug}`}>
+              <Art id={`app-${tool.slug}`} class="app-tile-art" preset={tool.preset} caption={'text' in tool.preset ? ' ' : undefined} width={120} photos />
+              <span>{t.tools[tool.slug].name}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <h2 class="app-h2">{t.themes}</h2>
+    <ul class="app-themes">
+      {
+        themes.map((slug) => (
+          <li>
+            <a href={`${studio}?theme=${slug}&ratio=2:3`} aria-label={`${t.themes}: ${slug.replace(/-/g, ' ')}`}>
+              <img src={`${BASE}/assets/thumbs/templates/${slug}.webp`} alt="" width="240" height="240" loading="lazy" decoding="async" />
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <h2 class="app-h2">{t.layoutsTitle}</h2>
+    <ul class="layout-strip app-layouts">
+      {
+        layouts.map((l) => (
+          <li>
+            <a href={`${studio}?tpl=${l.id}`} aria-label={`${t.openEditor}: ${l.id}`}>
+              <svg viewBox="0 0 60 60" aria-hidden="true">
+                {l.cells.map((c) => (
+                  <rect x={c.x} y={c.y} width={c.w} height={c.h} rx="2" />
+                ))}
+              </svg>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="app-privacy"><a href={langPath(PRIVACY_LANGS.includes(lang) ? lang : DEFAULT_LANG) + 'privacy/'}>{t.privacy}</a></p>
+  </main>
+</Base>

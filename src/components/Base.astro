@@ -1,0 +1,213 @@
+---
+import '../styles/global.css';
+import GhStar from './GhStar.astro';
+import Logo from './Logo.astro';
+import { BRAND, DEFAULT_LANG, LANGS, LANG_CODES, PRIVACY_LANGS, langPath, type Lang } from '../i18n';
+import { TOOLS } from '../tools';
+
+interface Props {
+  lang: Lang;
+  path: string; // '' | 'studio/' | '<tool>/'
+  title: string;
+  description: string;
+  variant?: 'site' | 'studio' | 'app';
+  noindex?: boolean;
+  jsonLd?: object;
+  redirect?: boolean; // send first-time visitors of English pages to their browser language
+  langs?: Lang[]; // languages this page exists in (default: all)
+}
+const { lang, path, title, description, variant = 'site', noindex = false, jsonLd, redirect = true, langs = LANG_CODES } = Astro.props;
+const info = LANGS[lang];
+const REPO = 'https://github.com/Photo-Collage/photo-collage.github.io';
+const t = info.strings;
+const site = Astro.site ?? new URL('https://photo-collage.github.io');
+const url = (l: Lang, p = path) => new URL(langPath(l) + p, site).href;
+const home = langPath(lang);
+const studio = home + 'studio/';
+const privacy = langPath(PRIVACY_LANGS.includes(lang) ? lang : DEFAULT_LANG) + 'privacy/';
+const ogImage = new URL('/og.png', site).href;
+// For the one-time redirect from English pages to the visitor's browser language.
+const redirectMap = Object.fromEntries(langs.filter((l) => l !== DEFAULT_LANG).map((l) => [l, langPath(l) + path]));
+---
+
+<!doctype html>
+<html lang={info.hreflang} dir={info.dir}>
+  <head>
+    <meta charset="utf-8" />
+    {
+      lang === DEFAULT_LANG && redirect && (
+        <script is:inline define:vars={{ redirectMap }}>
+          try {
+            if (!localStorage.getItem('collage:lang') && !/bot|crawl|spider|slurp|preview|lighthouse/i.test(navigator.userAgent)) {
+              for (const l of navigator.languages || [navigator.language]) {
+                const low = (l || '').toLowerCase();
+                // Traditional Chinese readers (Taiwan, Hong Kong, Macau) get their own script.
+                const code = /^zh-(tw|hk|mo|hant)/.test(low) ? 'zh-tw' : low === 'iw' ? 'he' : low.split('-')[0];
+                if (code === 'en') break;
+                if (redirectMap[code]) {
+                  location.replace(redirectMap[code] + location.search + location.hash);
+                  break;
+                }
+              }
+            }
+          } catch (e) {}
+        </script>
+      )
+    }
+    <script is:inline>
+      // Inside the Android app the Capacitor bridge exists before any page script runs.
+      try {
+        if (window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()) document.documentElement.classList.add('native');
+      } catch (e) {}
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+    {path !== '404.html' && <link rel="canonical" href={url(lang)} />}
+    {!noindex && langs.length > 1 && langs.map((l) => <link rel="alternate" hreflang={LANGS[l].hreflang} href={url(l)} />)}
+    {!noindex && <link rel="alternate" hreflang="x-default" href={url(DEFAULT_LANG)} />}
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={BRAND} />
+    <meta property="og:locale" content={info.locale} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url(lang)} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+  </head>
+  <body class={`v-${variant}`}>
+    <a class="skip" href={variant === 'studio' ? '#canvas' : '#main'}>{variant === 'studio' ? t.skip : t.openEditor}</a>
+    <header class="site-header">
+      <a class="brand" href={home}>
+        <Logo size={30} />
+        {BRAND}
+      </a>
+      {
+        variant === 'site' && (
+          <nav class="nav" aria-label={t.navTools}>
+            <a href={`${home}#tools`}>{t.navTools}</a>
+            <a href={`${home}#how`}>{t.navHow}</a>
+            <a href={`${home}#faq`}>{t.navFaq}</a>
+          </nav>
+        )
+      }
+      <div class="header-end">
+        {
+          variant !== 'app' && (
+            <GhStar href={REPO} label={t.star} title={t.starGithub} />
+          )
+        }
+        <details class="lang" id="lang-menu">
+          <summary aria-label={t.language}>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" /></svg>
+            <span>{info.name}</span>
+          </summary>
+          <ul>
+            {
+              langs.map((l) => (
+                <li>
+                  <a href={langPath(l) + path} hreflang={LANGS[l].hreflang} lang={LANGS[l].hreflang} data-lang={l} aria-current={l === lang ? 'page' : undefined}>
+                    {LANGS[l].name}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </details>
+        {variant === 'site' && <a class="btn btn-primary btn-header" href={studio}>{t.openEditor}</a>}
+      </div>
+    </header>
+
+    <slot />
+
+    {
+      variant === 'site' && (
+        <footer class="site-footer">
+          <div class="footer-brand">
+            <a class="brand" href={home}>
+              <Logo size={26} />
+              {BRAND}
+            </a>
+            <p>{t.footer}</p>
+          </div>
+          <nav aria-label={t.navTools}>
+            <h2>{t.navTools}</h2>
+            <ul>
+              <li><a href={studio}>{t.studioTitle}</a></li>
+              {TOOLS.map((tool) => <li><a href={`${home}${tool.slug}/`}>{t.tools[tool.slug].name}</a></li>)}
+            </ul>
+          </nav>
+          <nav aria-label={t.language}>
+            <h2>{t.language}</h2>
+            <ul class="footer-langs">
+              {langs.map((l) => <li><a href={langPath(l) + path} hreflang={LANGS[l].hreflang} lang={LANGS[l].hreflang} data-lang={l}>{LANGS[l].name}</a></li>)}
+            </ul>
+          </nav>
+          <p class="footer-copy">© {new Date().getFullYear()} {BRAND}<a href={privacy}>{t.privacy}</a></p>
+        </footer>
+      )
+    }
+
+    <script>
+      const menu = document.getElementById('lang-menu') as HTMLDetailsElement;
+      document.querySelectorAll<HTMLAnchorElement>('a[data-lang]').forEach((a) =>
+        a.addEventListener('click', () => {
+          try {
+            localStorage.setItem('collage:lang', a.dataset.lang!);
+          } catch {}
+          // keep the studio preset when switching language
+          if (location.search && /\/studio\/(index\.html)?$/.test(a.pathname)) a.search = location.search;
+        }),
+      );
+      document.addEventListener('click', (e) => {
+        if (menu.open && !menu.contains(e.target as Node)) menu.open = false;
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && menu.open) {
+          menu.open = false;
+          menu.querySelector('summary')?.focus();
+        }
+      });
+    </script>
+      <script is:inline>
+      // Star count on the GitHub button, cached for an hour so the API limit is never an issue.
+      (() => {
+        const el = document.querySelector('[data-gh-stars]');
+        const num = el && el.querySelector('b');
+        // The app never calls GitHub: no network requests leave the phone.
+        if (!el || document.documentElement.classList.contains('native')) return;
+        const KEY = 'collage:stars';
+        const show = (n) => {
+          if (typeof n !== 'number' || n < 1) return;
+          num.textContent = n >= 1000 ? (n / 1000).toFixed(1).replace(/\.0$/, '') + 'k' : String(n);
+          el.hidden = false;
+        };
+        try {
+          const c = JSON.parse(localStorage.getItem(KEY) || 'null');
+          if (c && Date.now() - c.t < 36e5) return show(c.n);
+        } catch (e) {}
+        fetch('https://api.github.com/repos/Photo-Collage/photo-collage.github.io')
+          .then((r) => (r.ok ? r.json() : null))
+          .then((d) => {
+            if (!d) return;
+            show(d.stargazers_count);
+            try { localStorage.setItem(KEY, JSON.stringify({ n: d.stargazers_count, t: Date.now() })); } catch (e) {}
+          })
+          .catch(() => {});
+      })();
+    </script>
+    <script>
+      import { initBackButton } from '../scripts/native';
+      initBackButton();
+    </script>
+  </body>
+</html>

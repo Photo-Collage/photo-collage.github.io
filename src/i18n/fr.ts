@@ -1,0 +1,97 @@
+import type { Strings } from './en';
+
+const fr: Strings = {
+  meta: {
+    title: "Créer un collage photo en ligne : gratuit, sans inscription",
+    description:
+      'Créez un collage photo gratuit en ligne : 30+ mises en page, grilles, assemblage, texte et superposition. Export 4K. Sans inscription.',
+  },
+  skip: 'Aller à l’éditeur',
+  language: 'Langue',
+
+  layout: 'Mise en page',
+  modeTemplates: 'Modèles',
+  modeGrid: 'Grille',
+  modeStitch: 'Assembler',
+  rows: 'Lignes',
+  cols: 'Colonnes',
+  stitchHint: 'Les photos sont accolées bord à bord dans leurs proportions d’origine. Idéal pour les captures d’écran et les panoramas.',
+  vertical: 'Vertical',
+  horizontal: 'Horizontal',
+  photosCount: '{n} photos',
+
+  style: 'Style',
+  ratio: 'Format',
+  ratioAuto: 'Auto',
+  spacing: 'Espacement',
+  border: 'Bordure',
+  corners: 'Coins',
+  background: 'Fond',
+  transparent: 'Transparent',
+  customColor: 'Couleur personnalisée',
+
+  export: 'Exporter',
+  format: 'Type de fichier',
+  resolution: 'Résolution',
+  quality: 'Qualité',
+  download: 'Télécharger',
+  copy: 'Copier',
+  share: 'Partager',
+  copied: 'Copié dans le presse-papiers',
+  downloaded: 'Téléchargé',
+  copyFailed: 'Votre navigateur a bloqué la copie. Utilisez Télécharger.',
+
+  dropTitle: 'Déposez vos photos ici',
+  dropText: 'ou collez-les avec Ctrl+V. Les photos restent sur votre appareil.',
+  dropTitleTouch: "Commencez par vos photos",
+  dropTextTouch: "Choisissez-les dans la galerie. Elles restent sur votre appareil.",
+  addPhotos: 'Ajouter des photos',
+  photos: 'Photos',
+  shuffle: 'Mélanger',
+  clear: 'Tout retirer',
+  removePhoto: 'Retirer la photo',
+  trayHint: 'Glissez une photo dans une case, ou sélectionnez une case puis touchez une photo.',
+  undo: 'Annuler',
+  redo: 'Rétablir',
+
+  zoomIn: 'Zoomer',
+  zoomOut: 'Dézoomer',
+  rotate: 'Pivoter',
+  flip: 'Retourner',
+  replace: 'Remplacer',
+  emptyCell: 'Retirer de la case',
+  cellHint: 'Faites glisser pour déplacer la photo dans la case. Déposez-la sur une autre case pour les échanger.',
+
+  dropping: 'Relâchez pour ajouter les photos',
+  loadError: 'Impossible d’ouvrir {name}. Essayez JPG, PNG, WebP ou AVIF.',
+  emptyExport: 'Ajoutez d’abord au moins une photo.',
+
+  howTitle: 'Comment ça marche',
+  steps: [
+    ["Ajoutez des photos", "Déposez-les sur le canevas ou choisissez-les sur votre téléphone. Une capture collée avec Ctrl+V fonctionne aussi."],
+    ["Choisissez une mise en page", "Les photos se placent dans les cases adaptées à leur forme."],
+    ["Personnalisez", "Réglez l’espacement, les coins et le fond. Ajoutez une légende ou posez une deuxième photo par-dessus, puis déplacez tout jusqu’à ce que le résultat vous plaise."],
+    ["Téléchargez", "JPG, PNG ou WebP, jusqu’à 4320 px."],
+  ],
+  featTitle: 'Pour des collages rapides et soignés',
+  features: [
+    ["Privé par conception", "Rien n’est envoyé. Le collage est dessiné dans votre navigateur, donc pas de compte à créer ni de filigrane à retirer."],
+    ["Cases réglables à la souris", "Attrapez la ligne entre deux photos et déplacez-la."],
+    ["Formats exacts pour les réseaux", "1:1, 4:5 et 9:16 s’exportent en 1080 × 1080, 1080 × 1350 et 1080 × 1920. Posts et stories passent sans recadrage."],
+    ["Assemblez vos captures", "Une longue discussion ou un panorama en une seule image."],
+    ["Tout s’annule", "Une erreur ? Ctrl+Z annule chaque modification, de la mise en page à la légende, et Ctrl+Shift+Z rétablit le tout."],
+    ["Sur tous les appareils", "Téléphone, tablette ou ordinateur, dans tout navigateur récent."],
+  ],
+  faqTitle: 'Questions',
+  faq: [
+    ["C’est gratuit ?", "Oui, entièrement."],
+    ["Mes photos sont-elles envoyées quelque part ?", "Non. Le collage est dessiné dans votre navigateur et les photos restent sur votre appareil tout du long. Fermez l’onglet et elles disparaissent."],
+    ["Combien de photos puis-je utiliser ?", "Jusqu’à 16 dans un modèle et jusqu’à 100 dans une grille personnalisée. L’assemblage n’a pas de limite fixe."],
+    ["Quelle est la taille du résultat ?", "1080, 2160 ou 4320 px sur le petit côté. Pour les stories, 9:16 à 1080 donne exactement 1080 × 1920, la taille attendue par Instagram et TikTok."],
+    ["Quels formats puis-je ouvrir ?", "Tout ce que votre navigateur affiche : JPG, PNG, WebP, AVIF, GIF. Le HEIC s’ouvre dans Safari."],
+    ["Puis-je créer un PNG transparent ?", "Oui. Choisissez le fond transparent et exportez en PNG."],
+  ],
+  footer: 'Les photos sont traitées sur votre appareil et ne sont jamais envoyées.',
+};
+
+export default fr;

@@ -1,0 +1,25 @@
+---
+import Base from '../components/Base.astro';
+import { LANGS, LANG_CODES } from '../i18n';
+const t = LANGS.en.strings;
+const codes = LANG_CODES.filter((l) => l !== 'en');
+---
+
+<Base lang="en" path="404.html" title="Page not found | Collage" description="This page doesn't exist." noindex redirect={false}>
+  <main id="main" class="not-found">
+    <h1>Page not found</h1>
+    <p>The page may have moved. Start a new collage or go back to the home page.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary btn-large" id="nf-studio" href="/studio/">{t.heroCta}</a>
+      <a class="btn btn-large" id="nf-home" href="/">Home</a>
+    </div>
+  </main>
+  <script is:inline define:vars={{ codes }}>
+    // Point the buttons at the visitor's language when the broken URL starts with one.
+    const seg = location.pathname.split('/')[1];
+    if (codes.includes(seg)) {
+      document.getElementById('nf-home').href = '/' + seg + '/';
+      document.getElementById('nf-studio').href = '/' + seg + '/studio/';
+    }
+  </script>
+</Base>

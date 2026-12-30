@@ -1,0 +1,97 @@
+import type { Strings } from './en';
+
+const ro: Strings = {
+  meta: {
+    title: 'Colaj foto online: gratuit, fără cont',
+    description:
+      'Colaj foto online gratuit. Peste 30 de aranjamente, grile, lipire de imagini, text și poze peste poze. Export până la 4K. Fără cont, pozele rămân pe dispozitivul tău.',
+  },
+  skip: 'Mergi la editor',
+  language: 'Limbă',
+
+  layout: 'Aranjament',
+  modeTemplates: 'Șabloane',
+  modeGrid: 'Grilă',
+  modeStitch: 'Lipire',
+  rows: 'Rânduri',
+  cols: 'Coloane',
+  stitchHint: 'Pozele se lipesc margine la margine, în proporțiile lor originale. Bun pentru capturi de ecran și panorame.',
+  vertical: 'Vertical',
+  horizontal: 'Orizontal',
+  photosCount: '{n} poze',
+
+  style: 'Stil',
+  ratio: 'Dimensiune',
+  ratioAuto: 'Automat',
+  spacing: 'Spațiere',
+  border: 'Margine',
+  corners: 'Colțuri',
+  background: 'Fundal',
+  transparent: 'Transparent',
+  customColor: 'Culoare proprie',
+
+  export: 'Export',
+  format: 'Format',
+  resolution: 'Rezoluție',
+  quality: 'Calitate',
+  download: 'Descarcă',
+  copy: 'Copiază',
+  share: 'Distribuie',
+  copied: 'Copiat',
+  downloaded: 'Descărcat',
+  copyFailed: 'Browserul a blocat copierea. Folosește Descarcă.',
+
+  dropTitle: 'Trage pozele aici',
+  dropText: 'sau lipește cu Ctrl+V. Pozele rămân pe dispozitivul tău.',
+  dropTitleTouch: "Începe cu pozele tale",
+  dropTextTouch: "Alege-le din galerie. Pozele rămân pe dispozitivul tău.",
+  addPhotos: 'Adaugă poze',
+  photos: 'Poze',
+  shuffle: 'Amestecă',
+  clear: 'Șterge tot',
+  removePhoto: 'Elimină poza',
+  trayHint: 'Trage o poză într-o celulă sau alege o celulă și atinge o poză.',
+  undo: 'Anulează',
+  redo: 'Refă',
+
+  zoomIn: 'Mărește',
+  zoomOut: 'Micșorează',
+  rotate: 'Rotește',
+  flip: 'Oglindește',
+  replace: 'Înlocuiește',
+  emptyCell: 'Scoate din celulă',
+  cellHint: 'Trage ca să muți poza în celulă. Trage peste altă celulă ca să le schimbi.',
+
+  dropping: 'Eliberează ca să adaugi pozele',
+  loadError: 'Nu am putut deschide {name}. Încearcă JPG, PNG, WebP sau AVIF.',
+  emptyExport: 'Adaugă mai întâi cel puțin o poză.',
+
+  howTitle: 'Cum funcționează',
+  steps: [
+    ['Adaugă poze', 'Trage-le pe pânză sau alege-le din telefon. Merge și o captură lipită cu Ctrl+V.'],
+    ['Alege un aranjament', 'Pozele intră în celulele potrivite formei lor.'],
+    ['Fă-l al tău', 'Schimbă spațierea, colțurile și fundalul. Adaugă un text sau o poză deasupra, apoi mută lucrurile până arată bine.'],
+    ['Descarcă', 'JPG, PNG sau WebP, până la 4320 px.'],
+  ],
+  featTitle: 'Pentru colaje rapide și curate',
+  features: [
+    ['Privat din start', 'Nimic nu se încarcă. Colajul se desenează direct în browserul tău, deci nu ai cont de făcut și nici filigran de scos.'],
+    ['Redimensionezi trăgând', 'Prinde linia dintre două poze și mut-o.'],
+    ['Dimensiuni exacte pentru rețele', '1:1, 4:5 și 9:16 se exportă la 1080 × 1080, 1080 × 1350 și 1080 × 1920. Postările și story-urile încap fără tăieturi.'],
+    ['Lipește capturi de ecran', 'Transformă o conversație lungă sau o panoramă într-o singură imagine.'],
+    ['Anulezi orice', 'Ai greșit? Ctrl+Z dă înapoi fiecare schimbare, de la aranjament la text, iar Ctrl+Shift+Z le aduce înapoi.'],
+    ['Merge pe orice dispozitiv', 'Telefon, tabletă sau laptop, în orice browser modern.'],
+  ],
+  faqTitle: 'Întrebări',
+  faq: [
+    ['Este gratuit?', 'Da, complet.'],
+    ['Pozele mele se încarcă undeva?', 'Nu. Colajul se desenează în browser, iar pozele stau tot timpul pe dispozitivul tău. Închizi fila și dispar.'],
+    ['Câte poze pot folosi?', 'Până la 16 într-un șablon și până la 100 într-o grilă proprie. Lipirea nu are o limită fixă.'],
+    ['Ce dimensiune are rezultatul?', '1080, 2160 sau 4320 px pe latura scurtă. Pentru story, 9:16 la 1080 dă exact 1080 × 1920, cât cer Instagram și TikTok.'],
+    ['Ce formate pot deschide?', 'Orice poate afișa browserul: JPG, PNG, WebP, AVIF, GIF. HEIC se deschide în Safari.'],
+    ['Pot face un PNG transparent?', 'Da. Alege fundalul transparent și exportă ca PNG.'],
+  ],
+  footer: 'Pozele sunt procesate pe dispozitivul tău și nu se încarcă niciodată.',
+};
+
+export default ro;

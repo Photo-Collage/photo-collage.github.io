@@ -1,0 +1,18 @@
+---
+import { LANGS, type Lang } from '../i18n';
+interface Props {
+  lang: Lang;
+  items?: [string, string][];
+}
+const t = LANGS[Astro.props.lang].strings;
+const list = Astro.props.items ?? t.faq;
+---
+
+{
+  list.map(([q, a]) => (
+    <details>
+      <summary>{q}</summary>
+      <p>{a}</p>
+    </details>
+  ))
+}

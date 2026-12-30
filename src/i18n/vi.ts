@@ -1,0 +1,97 @@
+import type { Strings } from './en';
+
+const vi: Strings = {
+  meta: {
+    title: 'Ghép ảnh online miễn phí, không cần đăng ký',
+    description:
+      'Công cụ ghép ảnh online miễn phí. Hơn 30 bố cục, lưới, nối ảnh, chữ và ảnh chồng. Xuất đến 4K. Không cần đăng ký, ảnh luôn ở trên máy của bạn.',
+  },
+  skip: 'Đến trình chỉnh sửa',
+  language: 'Ngôn ngữ',
+
+  layout: 'Bố cục',
+  modeTemplates: 'Mẫu',
+  modeGrid: 'Lưới',
+  modeStitch: 'Nối ảnh',
+  rows: 'Hàng',
+  cols: 'Cột',
+  stitchHint: 'Ảnh được nối sát nhau và giữ nguyên tỷ lệ. Hợp với ảnh chụp màn hình và ảnh toàn cảnh.',
+  vertical: 'Dọc',
+  horizontal: 'Ngang',
+  photosCount: '{n} ảnh',
+
+  style: 'Kiểu',
+  ratio: 'Kích thước',
+  ratioAuto: 'Tự động',
+  spacing: 'Khoảng cách',
+  border: 'Viền',
+  corners: 'Bo góc',
+  background: 'Nền',
+  transparent: 'Trong suốt',
+  customColor: 'Màu tùy chọn',
+
+  export: 'Xuất ảnh',
+  format: 'Định dạng',
+  resolution: 'Độ phân giải',
+  quality: 'Chất lượng',
+  download: 'Tải xuống',
+  copy: 'Sao chép',
+  share: 'Chia sẻ',
+  copied: 'Đã sao chép',
+  downloaded: 'Đã tải xuống',
+  copyFailed: 'Trình duyệt chặn sao chép. Hãy dùng Tải xuống.',
+
+  dropTitle: 'Thả ảnh vào đây',
+  dropText: 'hoặc dán bằng Ctrl+V. Ảnh không rời khỏi máy của bạn.',
+  dropTitleTouch: "Bắt đầu với ảnh của bạn",
+  dropTextTouch: "Chọn ảnh từ thư viện. Ảnh không rời khỏi máy của bạn.",
+  addPhotos: 'Thêm ảnh',
+  photos: 'Ảnh',
+  shuffle: 'Xáo trộn',
+  clear: 'Xóa hết',
+  removePhoto: 'Gỡ ảnh',
+  trayHint: 'Kéo ảnh vào một ô, hoặc chọn ô rồi chạm vào ảnh.',
+  undo: 'Hoàn tác',
+  redo: 'Làm lại',
+
+  zoomIn: 'Phóng to',
+  zoomOut: 'Thu nhỏ',
+  rotate: 'Xoay',
+  flip: 'Lật',
+  replace: 'Thay ảnh',
+  emptyCell: 'Gỡ khỏi ô',
+  cellHint: 'Kéo để dịch ảnh trong ô. Kéo sang ô khác để đổi chỗ.',
+
+  dropping: 'Thả ra để thêm ảnh',
+  loadError: 'Không mở được {name}. Hãy thử JPG, PNG, WebP hoặc AVIF.',
+  emptyExport: 'Hãy thêm ít nhất một ảnh trước.',
+
+  howTitle: 'Cách dùng',
+  steps: [
+    ['Thêm ảnh', 'Thả ảnh vào khung hoặc chọn từ điện thoại. Dán ảnh chụp màn hình bằng Ctrl+V cũng được.'],
+    ['Chọn bố cục', 'Ảnh tự vào những ô hợp với hình dạng của chúng.'],
+    ['Tùy chỉnh', 'Đổi khoảng cách, bo góc và nền. Thêm chú thích hoặc đặt một ảnh khác lên trên, rồi kéo cho tới khi vừa ý.'],
+    ['Tải xuống', 'JPG, PNG hoặc WebP, đến 4320 px.'],
+  ],
+  featTitle: 'Ghép ảnh nhanh và gọn',
+  features: [
+    ['Riêng tư ngay từ đầu', 'Không có gì được tải lên. Ảnh ghép được vẽ ngay trong trình duyệt, nên không cần tài khoản và không có hình mờ.'],
+    ['Kéo để đổi cỡ ô', 'Nắm đường kẻ giữa hai ảnh và kéo đi.'],
+    ['Đúng kích thước mạng xã hội', '1:1, 4:5 và 9:16 xuất ra 1080 × 1080, 1080 × 1350 và 1080 × 1920. Bài đăng và story vừa khít, không bị cắt.'],
+    ['Nối ảnh chụp màn hình', 'Gộp một đoạn chat dài hoặc ảnh toàn cảnh thành một ảnh.'],
+    ['Hoàn tác mọi thứ', 'Lỡ tay? Ctrl+Z lùi lại từng thay đổi, từ bố cục tới chú thích, còn Ctrl+Shift+Z đưa tất cả trở lại.'],
+    ['Chạy trên mọi thiết bị', 'Điện thoại, máy tính bảng hay laptop, trong mọi trình duyệt hiện đại.'],
+  ],
+  faqTitle: 'Câu hỏi',
+  faq: [
+    ['Có miễn phí không?', 'Có, hoàn toàn miễn phí.'],
+    ['Ảnh của tôi có bị tải lên đâu không?', 'Không. Ảnh ghép được vẽ trong trình duyệt và ảnh luôn ở trên máy của bạn. Đóng tab là chúng biến mất.'],
+    ['Dùng được bao nhiêu ảnh?', 'Tối đa 16 ảnh trong một mẫu và 100 ảnh trong lưới tùy chọn. Nối ảnh không giới hạn cố định.'],
+    ['Ảnh xuất ra lớn cỡ nào?', '1080, 2160 hoặc 4320 px ở cạnh ngắn. Với story, 9:16 ở mức 1080 cho đúng 1080 × 1920, kích thước Instagram và TikTok cần.'],
+    ['Mở được những định dạng nào?', 'Mọi định dạng trình duyệt hiển thị được: JPG, PNG, WebP, AVIF, GIF. HEIC mở được trong Safari.'],
+    ['Có làm được PNG nền trong suốt không?', 'Có. Chọn nền trong suốt và xuất dạng PNG.'],
+  ],
+  footer: 'Ảnh được xử lý trên máy của bạn và không bao giờ bị tải lên.',
+};
+
+export default vi;

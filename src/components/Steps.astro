@@ -1,0 +1,20 @@
+---
+import { LANGS, type Lang } from '../i18n';
+interface Props {
+  lang: Lang;
+  steps?: [string, string][];
+}
+const t = LANGS[Astro.props.lang].strings;
+const list = Astro.props.steps ?? t.steps;
+---
+
+<ol class="steps">
+  {
+    list.map(([title, text]) => (
+      <li>
+        <h3>{title}</h3>
+        <p>{text}</p>
+      </li>
+    ))
+  }
+</ol>

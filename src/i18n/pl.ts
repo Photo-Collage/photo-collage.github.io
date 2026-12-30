@@ -1,0 +1,97 @@
+import type { Strings } from './en';
+
+const pl: Strings = {
+  meta: {
+    title: "Kolaż ze zdjęć online: za darmo, bez rejestracji",
+    description:
+      'Darmowy kolaż ze zdjęć online: 30+ układów, siatki, łączenie, tekst i nakładanie zdjęć. Eksport do 4K. Bez rejestracji, zdjęcia zostają u Ciebie.',
+  },
+  skip: 'Przejdź do edytora',
+  language: 'Język',
+
+  layout: 'Układ',
+  modeTemplates: 'Szablony',
+  modeGrid: 'Siatka',
+  modeStitch: 'Łączenie',
+  rows: 'Wiersze',
+  cols: 'Kolumny',
+  stitchHint: 'Zdjęcia są łączone krawędź do krawędzi w oryginalnych proporcjach. Dobre do zrzutów ekranu i panoram.',
+  vertical: 'Pionowo',
+  horizontal: 'Poziomo',
+  photosCount: 'Zdjęcia: {n}',
+
+  style: 'Wygląd',
+  ratio: 'Format',
+  ratioAuto: 'Auto',
+  spacing: 'Odstępy',
+  border: 'Ramka',
+  corners: 'Narożniki',
+  background: 'Tło',
+  transparent: 'Przezroczyste',
+  customColor: 'Własny kolor',
+
+  export: 'Eksport',
+  format: 'Typ pliku',
+  resolution: 'Rozdzielczość',
+  quality: 'Jakość',
+  download: 'Pobierz',
+  copy: 'Kopiuj',
+  share: 'Udostępnij',
+  copied: 'Skopiowano do schowka',
+  downloaded: 'Pobrano',
+  copyFailed: 'Przeglądarka zablokowała kopiowanie. Użyj Pobierz.',
+
+  dropTitle: 'Upuść zdjęcia tutaj',
+  dropText: 'albo wklej je przez Ctrl+V. Zdjęcia zostają na Twoim urządzeniu.',
+  dropTitleTouch: "Zacznij od zdjęć",
+  dropTextTouch: "Wybierz je z galerii. Zdjęcia zostają na Twoim urządzeniu.",
+  addPhotos: 'Dodaj zdjęcia',
+  photos: 'Zdjęcia',
+  shuffle: 'Wymieszaj',
+  clear: 'Usuń wszystkie',
+  removePhoto: 'Usuń zdjęcie',
+  trayHint: 'Przeciągnij zdjęcie do komórki albo wybierz komórkę i stuknij zdjęcie.',
+  undo: 'Cofnij',
+  redo: 'Ponów',
+
+  zoomIn: 'Powiększ',
+  zoomOut: 'Pomniejsz',
+  rotate: 'Obróć',
+  flip: 'Odbij',
+  replace: 'Zamień',
+  emptyCell: 'Usuń z komórki',
+  cellHint: 'Przeciągnij, aby przesunąć zdjęcie w komórce. Upuść na inną komórkę, aby je zamienić.',
+
+  dropping: 'Puść, aby dodać zdjęcia',
+  loadError: 'Nie można otworzyć {name}. Spróbuj JPG, PNG, WebP lub AVIF.',
+  emptyExport: 'Najpierw dodaj co najmniej jedno zdjęcie.',
+
+  howTitle: 'Jak to działa',
+  steps: [
+    ["Dodaj zdjęcia", "Upuść je na płótno albo wybierz z telefonu. Zrzut ekranu wkleisz też przez Ctrl+V."],
+    ["Wybierz układ", "Zdjęcia same trafią do komórek pasujących do ich kształtu."],
+    ["Dopracuj", "Ustaw odstępy, narożniki i tło. Dodaj podpis albo połóż na wierzchu drugie zdjęcie, a potem przesuwaj wszystko, aż będzie dobrze."],
+    ["Pobierz", "JPG, PNG lub WebP, do 4320 px."],
+  ],
+  featTitle: 'Do szybkich i schludnych kolaży',
+  features: [
+    ["Prywatnie z założenia", "Nic nie jest wysyłane. Kolaż powstaje w przeglądarce, więc nie trzeba zakładać konta i nie ma znaku wodnego."],
+    ["Komórki zmieniane przeciąganiem", "Chwyć linię między dwoma zdjęciami i przesuń ją."],
+    ["Dokładne rozmiary do social mediów", "1:1, 4:5 i 9:16 zapisują się jako 1080 × 1080, 1080 × 1350 i 1080 × 1920. Posty i relacje mieszczą się bez przycinania."],
+    ["Łączenie zrzutów ekranu", "Długi czat albo panorama na jednym obrazie."],
+    ["Cofnij wszystko", "Coś poszło nie tak? Ctrl+Z cofa każdą zmianę, od układu po podpis, a Ctrl+Shift+Z przywraca wszystko z powrotem."],
+    ["Na każdym urządzeniu", "Telefon, tablet lub laptop, w każdej nowoczesnej przeglądarce."],
+  ],
+  faqTitle: 'Pytania',
+  faq: [
+    ["Czy to jest darmowe?", "Tak, w całości."],
+    ["Czy moje zdjęcia są gdzieś wysyłane?", "Nie. Kolaż powstaje w przeglądarce, a zdjęcia przez cały czas zostają na Twoim urządzeniu. Zamknij kartę, a znikną."],
+    ["Ile zdjęć mogę użyć?", "Do 16 w szablonie i do 100 we własnej siatce. Łączenie nie ma stałego limitu."],
+    ["Jaki rozmiar ma wynik?", "1080, 2160 lub 4320 px na krótszym boku. Do relacji format 9:16 przy 1080 daje dokładnie 1080 × 1920, czyli rozmiar, którego oczekują Instagram i TikTok."],
+    ["Jakie pliki mogę otworzyć?", "Wszystko, co wyświetla przeglądarka: JPG, PNG, WebP, AVIF, GIF. HEIC otwiera się w Safari."],
+    ["Czy mogę zrobić przezroczysty PNG?", "Tak. Wybierz przezroczyste tło i zapisz jako PNG."],
+  ],
+  footer: 'Zdjęcia są przetwarzane na Twoim urządzeniu i nigdy nie są wysyłane.',
+};
+
+export default pl;

@@ -1,0 +1,97 @@
+import type { Strings } from './en';
+
+const cs: Strings = {
+  meta: {
+    title: 'Fotokoláž online: zdarma a bez registrace',
+    description:
+      'Fotokoláž online zdarma. Přes 30 rozvržení, mřížky, spojování, text a fotky přes fotky. Export až ve 4K. Bez registrace, fotky zůstávají ve vašem zařízení.',
+  },
+  skip: 'Přejít do editoru',
+  language: 'Jazyk',
+
+  layout: 'Rozvržení',
+  modeTemplates: 'Šablony',
+  modeGrid: 'Mřížka',
+  modeStitch: 'Spojení',
+  rows: 'Řádky',
+  cols: 'Sloupce',
+  stitchHint: 'Fotky se spojí hranou k hraně v původních poměrech. Hodí se pro snímky obrazovky a panoramata.',
+  vertical: 'Svisle',
+  horizontal: 'Vodorovně',
+  photosCount: '{n} fotek',
+
+  style: 'Styl',
+  ratio: 'Velikost',
+  ratioAuto: 'Automaticky',
+  spacing: 'Mezery',
+  border: 'Okraj',
+  corners: 'Rohy',
+  background: 'Pozadí',
+  transparent: 'Průhledné',
+  customColor: 'Vlastní barva',
+
+  export: 'Export',
+  format: 'Formát',
+  resolution: 'Rozlišení',
+  quality: 'Kvalita',
+  download: 'Stáhnout',
+  copy: 'Kopírovat',
+  share: 'Sdílet',
+  copied: 'Zkopírováno',
+  downloaded: 'Staženo',
+  copyFailed: 'Prohlížeč kopírování zablokoval. Použijte Stáhnout.',
+
+  dropTitle: 'Sem přetáhněte fotky',
+  dropText: 'nebo je vložte pomocí Ctrl+V. Fotky zůstávají ve vašem zařízení.',
+  dropTitleTouch: "Začněte fotkami",
+  dropTextTouch: "Vyberte je z galerie. Fotky zůstávají ve vašem zařízení.",
+  addPhotos: 'Přidat fotky',
+  photos: 'Fotky',
+  shuffle: 'Zamíchat',
+  clear: 'Smazat vše',
+  removePhoto: 'Odebrat fotku',
+  trayHint: 'Přetáhněte fotku do buňky, nebo vyberte buňku a klepněte na fotku.',
+  undo: 'Zpět',
+  redo: 'Znovu',
+
+  zoomIn: 'Přiblížit',
+  zoomOut: 'Oddálit',
+  rotate: 'Otočit',
+  flip: 'Převrátit',
+  replace: 'Nahradit',
+  emptyCell: 'Odebrat z buňky',
+  cellHint: 'Tažením posunete fotku v buňce. Přetažením na jinou buňku je prohodíte.',
+
+  dropping: 'Pusťte pro přidání fotek',
+  loadError: 'Soubor {name} se nepodařilo otevřít. Zkuste JPG, PNG, WebP nebo AVIF.',
+  emptyExport: 'Nejdřív přidejte aspoň jednu fotku.',
+
+  howTitle: 'Jak to funguje',
+  steps: [
+    ['Přidejte fotky', 'Přetáhněte je na plátno nebo je vyberte v telefonu. Funguje i snímek obrazovky vložený přes Ctrl+V.'],
+    ['Vyberte rozvržení', 'Fotky se usadí do buněk, které odpovídají jejich tvaru.'],
+    ['Upravte si to', 'Změňte mezery, rohy a pozadí. Přidejte popisek nebo navrch další fotku a posouvejte, dokud to nesedí.'],
+    ['Stáhněte', 'JPG, PNG nebo WebP, až 4320 px.'],
+  ],
+  featTitle: 'Pro rychlé a čisté koláže',
+  features: [
+    ['Soukromí od základu', 'Nic se nenahrává. Koláž vzniká přímo ve vašem prohlížeči, takže nepotřebujete účet a nemusíte odstraňovat vodoznak.'],
+    ['Velikost buněk tažením', 'Chyťte čáru mezi dvěma fotkami a posuňte ji.'],
+    ['Přesné rozměry pro sítě', '1:1, 4:5 a 9:16 se exportují jako 1080 × 1080, 1080 × 1350 a 1080 × 1920. Příspěvky i stories sednou bez ořezu.'],
+    ['Spojení snímků obrazovky', 'Z dlouhého chatu nebo panoramatu udělejte jeden obrázek.'],
+    ['Vše jde vrátit', 'Něco se pokazilo? Ctrl+Z vrátí každou změnu od rozvržení po popisky a Ctrl+Shift+Z je zase vrátí zpět.'],
+    ['Na každém zařízení', 'Telefon, tablet i notebook, v každém moderním prohlížeči.'],
+  ],
+  faqTitle: 'Otázky',
+  faq: [
+    ['Je to zdarma?', 'Ano, úplně.'],
+    ['Nahrávají se moje fotky někam?', 'Ne. Koláž vzniká v prohlížeči a fotky zůstávají celou dobu ve vašem zařízení. Zavřete kartu a jsou pryč.'],
+    ['Kolik fotek můžu použít?', 'Až 16 v šabloně a až 100 ve vlastní mřížce. Spojování nemá pevný limit.'],
+    ['Jak velký je výsledek?', '1080, 2160 nebo 4320 px na kratší straně. Pro stories dává 9:16 při 1080 přesně 1080 × 1920, tedy velikost, kterou chce Instagram a TikTok.'],
+    ['Jaké formáty otevřu?', 'Cokoli, co umí zobrazit prohlížeč: JPG, PNG, WebP, AVIF, GIF. HEIC se otevře v Safari.'],
+    ['Dá se udělat průhledné PNG?', 'Ano. Vyberte průhledné pozadí a exportujte jako PNG.'],
+  ],
+  footer: 'Fotky se zpracovávají ve vašem zařízení a nikdy se nenahrávají.',
+};
+
+export default cs;

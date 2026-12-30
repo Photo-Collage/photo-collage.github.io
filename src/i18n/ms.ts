@@ -1,0 +1,97 @@
+import type { Strings } from './en';
+
+const ms: Strings = {
+  meta: {
+    title: 'Buat kolaj foto dalam talian: percuma, tanpa daftar',
+    description:
+      'Pembuat kolaj foto percuma. Lebih 30 susun atur, grid, cantum, teks dan foto bertindih. Eksport hingga 4K. Tanpa daftar, foto kekal pada peranti anda.',
+  },
+  skip: 'Ke penyunting',
+  language: 'Bahasa',
+
+  layout: 'Susun atur',
+  modeTemplates: 'Templat',
+  modeGrid: 'Grid',
+  modeStitch: 'Cantum',
+  rows: 'Baris',
+  cols: 'Lajur',
+  stitchHint: 'Foto dicantum tepi ke tepi mengikut nisbah asal. Sesuai untuk tangkapan skrin dan panorama.',
+  vertical: 'Menegak',
+  horizontal: 'Mendatar',
+  photosCount: '{n} foto',
+
+  style: 'Gaya',
+  ratio: 'Saiz',
+  ratioAuto: 'Auto',
+  spacing: 'Jarak',
+  border: 'Sempadan',
+  corners: 'Bucu',
+  background: 'Latar',
+  transparent: 'Lutsinar',
+  customColor: 'Warna sendiri',
+
+  export: 'Eksport',
+  format: 'Format',
+  resolution: 'Resolusi',
+  quality: 'Kualiti',
+  download: 'Muat turun',
+  copy: 'Salin',
+  share: 'Kongsi',
+  copied: 'Disalin',
+  downloaded: 'Dimuat turun',
+  copyFailed: 'Pelayar menyekat salinan. Guna Muat turun.',
+
+  dropTitle: 'Lepaskan foto di sini',
+  dropText: 'atau tampal dengan Ctrl+V. Foto kekal pada peranti anda.',
+  dropTitleTouch: "Mulakan dengan foto anda",
+  dropTextTouch: "Pilih dari galeri. Foto kekal pada peranti anda.",
+  addPhotos: 'Tambah foto',
+  photos: 'Foto',
+  shuffle: 'Kocok',
+  clear: 'Kosongkan',
+  removePhoto: 'Buang foto',
+  trayHint: 'Seret foto ke petak, atau pilih petak dan ketik foto.',
+  undo: 'Buat asal',
+  redo: 'Buat semula',
+
+  zoomIn: 'Zum masuk',
+  zoomOut: 'Zum keluar',
+  rotate: 'Putar',
+  flip: 'Balik',
+  replace: 'Ganti',
+  emptyCell: 'Buang dari petak',
+  cellHint: 'Seret untuk alih dalam petak. Seret ke petak lain untuk tukar.',
+
+  dropping: 'Lepaskan untuk tambah foto',
+  loadError: 'Tidak dapat membuka {name}. Cuba JPG, PNG, WebP atau AVIF.',
+  emptyExport: 'Tambah sekurang-kurangnya satu foto dahulu.',
+
+  howTitle: 'Cara ia berfungsi',
+  steps: [
+    ['Tambah foto', 'Lepaskan pada kanvas atau pilih dari telefon. Tangkapan skrin yang ditampal dengan Ctrl+V pun boleh.'],
+    ['Pilih susun atur', 'Foto masuk ke petak yang sesuai dengan bentuknya.'],
+    ['Jadikan milik anda', 'Ubah jarak, bucu dan latar. Tambah kapsyen atau letak foto lain di atas, kemudian seret sehingga nampak betul.'],
+    ['Muat turun', 'JPG, PNG atau WebP, sehingga 4320 px.'],
+  ],
+  featTitle: 'Untuk kolaj yang pantas dan kemas',
+  features: [
+    ['Peribadi sejak awal', 'Tiada apa-apa dimuat naik. Kolaj dilukis terus dalam pelayar anda, jadi tiada akaun perlu dibuat dan tiada tera air untuk dibuang.'],
+    ['Ubah saiz dengan menyeret', 'Pegang garis antara dua foto dan alihkan.'],
+    ['Saiz media sosial yang tepat', '1:1, 4:5 dan 9:16 dieksport pada 1080 × 1080, 1080 × 1350 dan 1080 × 1920. Hantaran dan story muat tanpa dipotong.'],
+    ['Cantum tangkapan skrin', 'Jadikan sembang panjang atau panorama satu imej.'],
+    ['Buat asal semuanya', 'Tersilap? Ctrl+Z mengundur setiap perubahan, daripada susun atur hingga kapsyen, dan Ctrl+Shift+Z membawanya kembali.'],
+    ['Pada apa-apa peranti', 'Telefon, tablet atau komputer riba, dalam mana-mana pelayar moden.'],
+  ],
+  faqTitle: 'Soalan',
+  faq: [
+    ['Adakah ia percuma?', 'Ya, sepenuhnya.'],
+    ['Adakah foto saya dimuat naik ke mana-mana?', 'Tidak. Kolaj dilukis dalam pelayar dan foto kekal pada peranti anda sepanjang masa. Tutup tab dan ia hilang.'],
+    ['Berapa banyak foto boleh saya guna?', 'Sehingga 16 dalam templat dan sehingga 100 dalam grid sendiri. Cantuman tiada had tetap.'],
+    ['Berapa besar hasilnya?', '1080, 2160 atau 4320 px pada sisi pendek. Untuk story, 9:16 pada 1080 memberi tepat 1080 × 1920, saiz yang Instagram dan TikTok mahu.'],
+    ['Format apa yang boleh dibuka?', 'Apa sahaja yang pelayar boleh paparkan: JPG, PNG, WebP, AVIF, GIF. HEIC dibuka dalam Safari.'],
+    ['Boleh buat PNG lutsinar?', 'Boleh. Pilih latar lutsinar dan eksport sebagai PNG.'],
+  ],
+  footer: 'Foto diproses pada peranti anda dan tidak pernah dimuat naik.',
+};
+
+export default ms;

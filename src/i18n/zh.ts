@@ -1,0 +1,97 @@
+import type { Strings } from './en';
+
+const zh: Strings = {
+  meta: {
+    title: "在线照片拼图：免费，无需注册",
+    description:
+      '免费在线照片拼图：30 多种布局、网格、长图拼接、文字与照片叠加，最高导出 4K。无需注册，照片留在你的设备上。',
+  },
+  skip: '跳到编辑器',
+  language: '语言',
+
+  layout: '布局',
+  modeTemplates: '模板',
+  modeGrid: '网格',
+  modeStitch: '拼接',
+  rows: '行',
+  cols: '列',
+  stitchHint: '照片按原始比例无缝拼接，适合截图和全景图。',
+  vertical: '竖向',
+  horizontal: '横向',
+  photosCount: '{n} 张照片',
+
+  style: '样式',
+  ratio: '尺寸',
+  ratioAuto: '自动',
+  spacing: '间距',
+  border: '边框',
+  corners: '圆角',
+  background: '背景',
+  transparent: '透明',
+  customColor: '自定义颜色',
+
+  export: '导出',
+  format: '文件格式',
+  resolution: '分辨率',
+  quality: '画质',
+  download: '下载',
+  copy: '复制',
+  share: '分享',
+  copied: '已复制到剪贴板',
+  downloaded: '已下载',
+  copyFailed: '浏览器阻止了复制，请使用下载。',
+
+  dropTitle: '把照片拖到这里',
+  dropText: '或按 Ctrl+V 粘贴。照片只保存在你的设备上。',
+  dropTitleTouch: "从照片开始",
+  dropTextTouch: "从相册中选择。照片只保存在你的设备上。",
+  addPhotos: '添加照片',
+  photos: '照片',
+  shuffle: '打乱',
+  clear: '全部移除',
+  removePhoto: '移除照片',
+  trayHint: '把照片拖到格子里，或先选中格子再点一张照片。',
+  undo: '撤销',
+  redo: '重做',
+
+  zoomIn: '放大',
+  zoomOut: '缩小',
+  rotate: '旋转',
+  flip: '翻转',
+  replace: '替换',
+  emptyCell: '从格子中移出',
+  cellHint: '拖动可在格子内移动照片，拖到另一个格子可互换位置。',
+
+  dropping: '松开即可添加照片',
+  loadError: '无法打开 {name}。请使用 JPG、PNG、WebP 或 AVIF。',
+  emptyExport: '请先添加至少一张照片。',
+
+  howTitle: '使用方法',
+  steps: [
+    ["添加照片", "拖到画布上，或从手机中选择。也可以用 Ctrl+V 粘贴截图。"],
+    ["选择布局", "照片会自动放进形状合适的格子。"],
+    ["个性化", "调整间距、圆角和背景。加上文字，或在上面再叠一张照片，然后随意拖动，直到满意为止。"],
+    ["下载", "JPG、PNG 或 WebP，最高 4320 px。"],
+  ],
+  featTitle: '快速、干净的拼图',
+  features: [
+    ["隐私优先", "什么都不会上传。拼图直接在浏览器里绘制，所以不用注册账号，也没有水印要去。"],
+    ["拖动调整格子", "抓住两张照片之间的线拖动即可。"],
+    ["社交媒体标准尺寸", "1:1、4:5 和 9:16 分别导出为 1080 × 1080、1080 × 1350 和 1080 × 1920。帖子和快拍都能完整放下。"],
+    ["截图拼长图", "长聊天记录或全景，拼成一张图。"],
+    ["每一步都能撤销", "弄乱了？Ctrl+Z 能撤销从布局到文字的每一步，Ctrl+Shift+Z 再全部恢复。"],
+    ["任何设备都能用", "手机、平板或笔记本，任何新版浏览器都能用。"],
+  ],
+  faqTitle: '常见问题',
+  faq: [
+    ["免费吗？", "是的，完全免费。"],
+    ["我的照片会被上传吗？", "不会。拼图在浏览器中绘制，照片始终留在你的设备上。关闭标签页，照片就没了。"],
+    ["最多能用多少张照片？", "模板最多 16 张，自定义网格最多 100 张。拼接没有固定上限。"],
+    ["导出的图片有多大？", "短边可选 1080、2160 或 4320 px。做快拍时选 9:16 和 1080，正好得到 Instagram 和 TikTok 需要的 1080 × 1920。"],
+    ["可以打开哪些格式？", "浏览器能显示的都可以：JPG、PNG、WebP、AVIF、GIF。HEIC 可在 Safari 中打开。"],
+    ["能做透明 PNG 吗？", "可以。背景选“透明”，然后导出为 PNG。"],
+  ],
+  footer: '照片在你的设备上处理，绝不上传。',
+};
+
+export default zh;
