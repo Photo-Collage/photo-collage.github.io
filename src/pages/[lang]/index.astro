@@ -1,0 +1,17 @@
+---
+// Home pages for every language except English (that one is src/pages/index.astro).
+import Landing from '../../components/Landing.astro';
+import { DEFAULT_LANG, LANG_CODES, type Lang } from '../../i18n';
+
+export function getStaticPaths() {
+  return LANG_CODES.filter((lang) => lang !== DEFAULT_LANG).map((lang) => ({ params: { lang }, props: { lang } }));
+}
+
+const { lang } = Astro.props as { lang: Lang };
+---
+
+<Landing lang={lang}>
+  <Fragment slot="footer">
+    <!-- <LogoMarquee /> -->
+  </Fragment>
+</Landing>

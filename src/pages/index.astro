@@ -1,0 +1,11 @@
+---
+// English home page. Only the home pages get the footer extras (LogoMarquee).
+import Landing from '../components/Landing.astro';
+import LogoMarquee from '../components/LogoMarquee.astro';
+---
+
+<Landing lang='en'>
+	<Fragment slot='footer'>
+		<LogoMarquee />
+	</Fragment>
+</Landing>

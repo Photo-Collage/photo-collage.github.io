@@ -1,11 +1,11 @@
 ---
-import Landing from '../components/Landing.astro';
 import Studio from '../components/Studio.astro';
 import ToolPage from '../components/ToolPage.astro';
 import AppHome from '../components/AppHome.astro';
 import { DEFAULT_LANG, LANG_CODES, type Lang } from '../i18n';
 import { TOOL_SLUGS, type ToolSlug } from '../tools';
 
+// Home pages live in index.astro (English) and [lang]/index.astro (the other languages).
 export function getStaticPaths() {
   return LANG_CODES.flatMap((lang) => {
     const prefix = lang === DEFAULT_LANG ? [] : [lang];
@@ -14,7 +14,6 @@ export function getStaticPaths() {
       props: { lang, ...props },
     });
     return [
-      make([], { page: 'home' }),
       make(['studio'], { page: 'studio' }),
       make(['app'], { page: 'app' }),
       ...TOOL_SLUGS.map((tool) => make([tool], { page: 'tool', tool })),
@@ -22,11 +21,10 @@ export function getStaticPaths() {
   });
 }
 
-type Props = { lang: Lang; page: 'home' | 'studio' | 'app' | 'tool'; tool?: ToolSlug };
+type Props = { lang: Lang; page: 'studio' | 'app' | 'tool'; tool?: ToolSlug };
 const { lang, page, tool } = Astro.props;
 ---
 
-{page === 'home' && <Landing lang={lang} />}
 {page === 'studio' && <Studio lang={lang} />}
 {page === 'app' && <AppHome lang={lang} />}
 {page === 'tool' && tool && <ToolPage lang={lang} slug={tool} />}

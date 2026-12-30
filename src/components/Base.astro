@@ -153,6 +153,7 @@ const redirectMap = Object.fromEntries(langs.filter((l) => l !== DEFAULT_LANG).m
             </ul>
           </nav>
           <p class="footer-copy">© {new Date().getFullYear()} {BRAND}<a href={privacy}>{t.privacy}</a></p>
+          {Astro.slots.has('footer') && <div class="footer-extra"><slot name="footer" /></div>}
         </footer>
       )
     }

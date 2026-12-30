@@ -1139,6 +1139,15 @@ a.btn-primary {
   margin: 8px 0 0;
   color: var(--muted);
 }
+.footer-extra {
+  grid-column: 1 / -1;
+  /* min-width 0: the marquee track is max-content wide and must not stretch the footer grid */
+  min-width: 0;
+  overflow: hidden;
+  /* colors the LogoMarquee component expects */
+  --color-outline-variant: var(--line);
+  --color-primary: var(--accent);
+}
 .footer-copy a {
   color: inherit;
 }
