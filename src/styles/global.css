@@ -1744,6 +1744,13 @@ a.btn-primary {
   .stage-bar .icon-btn {
     width: 32px;
   }
+  /* With a tool row open the download button keeps only its icon, so it never slides off screen. */
+  .stage-bar:has(.cell-tools:not([hidden])) .btn-download {
+    padding-inline: 10px;
+  }
+  .stage-bar:has(.cell-tools:not([hidden])) .btn-download span {
+    display: none;
+  }
 }
 
 /* ---------- design sheet ---------- */
@@ -1846,4 +1853,13 @@ a.btn-primary {
 }
 .app-privacy a {
   color: var(--muted);
+}
+
+/* Android app is edge to edge: keep the header clear of the status bar. */
+.native .site-header {
+  height: calc(var(--header) + var(--safe-area-inset-top, env(safe-area-inset-top, 0px)));
+  padding-top: var(--safe-area-inset-top, env(safe-area-inset-top, 0px));
+}
+.native .app {
+  height: calc(100dvh - var(--header) - var(--safe-area-inset-top, env(safe-area-inset-top, 0px)));
 }
