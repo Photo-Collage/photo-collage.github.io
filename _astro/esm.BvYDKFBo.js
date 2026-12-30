@@ -1,0 +1,2 @@
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["_astro/web.OnA6HLmv.js","_astro/dist.nBHXPPsX.js"])))=>i.map(i=>d[i]);
+import{r as e}from"./dist.nBHXPPsX.js";import{a as t}from"./native.B2Ycm_pF.js";var n=e(`Media`,{web:()=>t(()=>import(`./web.OnA6HLmv.js`).then(e=>()=>new e.MediaWeb),__vite__mapDeps([0,1]))});export{n as Media};

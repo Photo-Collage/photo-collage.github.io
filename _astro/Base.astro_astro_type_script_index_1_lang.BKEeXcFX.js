@@ -1,0 +1,1 @@
+import{t as e}from"./native.B2Ycm_pF.js";e();
